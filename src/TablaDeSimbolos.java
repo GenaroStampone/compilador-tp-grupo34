@@ -404,7 +404,7 @@ public class TablaDeSimbolos {
         String valorStr = "-"; 
         if (reg.getTipoToken() != null && (reg.getTipoToken().contains("CTE") || reg.getValorNum() != 0.0)) { 
             double v = reg.getValorNum(); 
-            if (reg.getTipoToken().equals("CTE_ENTERA") || reg.getTipoToken().equals("USHORTINT")) {
+            if (reg.getTipoToken().equals("CTE_ENTERA") || reg.getTipoToken().equals("USHORTINT") || reg.getTipoToken().equals("CTE_USHORT")) {
                 valorStr = String.valueOf((long) v); // Imprime "250" sin ".0"
             } else if (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v != 0.0)) {
                 valorStr = String.format("%e", v);

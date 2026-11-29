@@ -1,0 +1,17 @@
+{{Caso de Prueba Nro4.2: Verificación del truncado de identificadores mayores a 22 caracteres}} 
+{{Comportamiento Esperado del Compilador: Tira de tokens completa, 0 errores, 3 Warning. Genera salida.wat y al ejecutar en Wasm imprime el valor 1 dos veces.}}
+
+programa_correcto;
+
+USHORTINT constante_con_mas_de_veintidos_caracteres;
+
+begin
+    {{Asignación usando el identificador largo (se trunca automáticamente al mismo lexema)}}
+    constante_con_mas_de_veintidos_caracteres := 1$us;
+
+    {{Impresión 1: Usando el identificador largo (se trunca y accede al valor 1)}}
+    pout(constante_con_mas_de_veintidos_caracteres);
+
+    {{Impresión 2: Usando explícitamente el identificador ya truncado (mismo registro en la TS)}}
+    pout(constante_con_mas_de_v);
+end;
