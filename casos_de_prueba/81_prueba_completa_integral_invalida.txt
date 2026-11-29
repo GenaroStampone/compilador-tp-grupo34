@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro74: Codigo complejo totalmente incorrecto sobre TP1, TP2, TP3 y TP4}}
+{{Caso de Prueba Nro81: Codigo complejo totalmente incorrecto sobre TP1, TP2, TP3 y TP4}}
 {{Comportamiento Esperado del Compilador: Prueba con errores y warnings sobre los TP1, TP2, TP3 y TP4}}
 
 programa_incorrecto;
