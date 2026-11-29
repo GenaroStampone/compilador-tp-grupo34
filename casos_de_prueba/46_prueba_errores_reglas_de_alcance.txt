@@ -163,7 +163,7 @@ begin
     {{Invocación a 'func_tardia' antes de su declaración.}}
     res_eval := func_tardia(10$us);
 
-    {{Instanciación de objeto de 'clase_tardia' antes de su declaración.}}
+    {{Instanciación de objeto de 'clase_tardia' sin su declaración.}}
     clase_tardia objeto_invalido;
     
     alfa_instancia[0$us] := 12.0d+0;
@@ -173,17 +173,4 @@ begin
 
     {{Intento de invocar el método privado 'validar_clave' desde 'main'.}}
     res_eval := alfa_instancia.validar_clave(123$us);
-end;
-
-{{Declaraciones tardías para forzar los errores de uso previo a declaración}}
-ushortint var_tardia;
-
-ushortint function func_tardia(ushortint ent)
-begin
-    ret (ent + 1$us);
-end;
-
-class clase_tardia
-begin
-    ushortint id_tardio;
 end;

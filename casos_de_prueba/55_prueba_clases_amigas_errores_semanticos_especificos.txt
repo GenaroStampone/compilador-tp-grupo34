@@ -4,12 +4,12 @@
 
 programa_incorrecto;
 
-ushortint function funcion_amiga_autorizada(ushortint cod)
+ushortint function func_amiga_autorizada(ushortint cod)
 begin
     ret (cod + 1$us);
 end;
 
-ushortint function funcion_comun_no_amiga(ushortint cod)
+ushortint function func_comun_no_amiga(ushortint cod)
 begin
     ret (cod);
 end;
@@ -50,13 +50,13 @@ begin
     end;
 
     friend clase_amiga_autorizada;
-    friend funcion_amiga_autorizada;
+    friend func_amiga_autorizada;
 
     {{Declarar como friend a una clase que no existe en la Tabla de Símbolos}}
-    friend clase_fantasma_inexistente;
+    friend clase_fantasma_inexist;
 
     {{Declarar como friend a una función que no existe}}
-    friend funcion_fantasma_inexistente;
+    friend func_fantasma_inexist;
 end;
 
 class procesador_autorizado
@@ -91,7 +91,7 @@ begin
     end;
 end;
 
-ushortint function auditoria_global_no_amiga(cuenta_bancaria c, ushortint p)
+ushortint function audit_global_no_amiga(cuenta_bancaria c, ushortint p)
 ushortint res;
 begin
     {{Acceso a atributo privado desde función global NO amiga}}
@@ -108,7 +108,7 @@ ushortint res_entero;
 doublef res_doble;
 
 begin
-    mi_cuenta.saldo_publico := 100.0d+0;
+    mi_cuenta[0$us] := 100.0d+0;
 
     {{Lectura directa de atributo privado ('pin_privado') desde 'main'}}
     res_entero := mi_cuenta[1$us];
@@ -117,7 +117,7 @@ begin
     mi_cuenta[1$us] := 43$us;
 
     {{Asignación en expresión (=) a atributo privado desde 'main'}}
-    res_entero := (mi_cuenta[1$us] = 123$us);
+    res_entero := mi_cuenta[1$us] = 123$us;
 
     {{Invocación a método privado ('validar_pin_interno') desde 'main'}}
     res_entero := mi_cuenta.validar_pin_interno(123$us);
@@ -127,7 +127,6 @@ begin
 
     {{Uso de miembro privado en la condición de un IF desde 'main'}}
     if (mi_cuenta[1$us] == 123$us)
-    begin
         res_entero := 1$us;
     end_if;
 

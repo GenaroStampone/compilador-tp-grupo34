@@ -40,7 +40,7 @@ begin
     begin
         {{'gestor_autorizado' es una clase amiga (friend), puede invocar el método privado, caso valido}}
         if (c.validar_pin_interno(p) == 1$us)
-            ret (c.saldo_publico);
+            ret (c[0$us]);
         else
             ret (0.0);
         end_if;
@@ -79,14 +79,14 @@ ushortint n_entero;
 doublef saldo_res;
 
 begin
-    cliente1.saldo_publico := 500.0d+0;
+    cliente1[0$us] := 500.0d+0;
     n_entero := 10$us;
 
     {{Invocación a un método totalmente inexistente en la clase 'cuenta_cliente'}}
     saldo_res := cliente1.metodo_inexistente(n_entero);
 
     {{Intento de invocar un método privado ('validar_pin_interno') desde el ámbito 'main'}}
-    saldo_res := cliente1.validar_pin_interno(1234$us);
+    saldo_res := cliente1.validar_pin_interno(123$us);
 
     {{Uso incorrecto de un atributo como si fuera un método}}
     saldo_res := cliente1.saldo_publico(100$us);
@@ -95,5 +95,5 @@ begin
     saldo_res := n_entero.obtener_saldo(1$us);
 
     {{Intento de invocar un método sobre un objeto cuya clase no ha sido declarada}}
-    saldo_res := objeto_fantasma.ejecutar_metodo();
+    saldo_res := objeto_fantasma.ejecutar_metodo(1$us);
 end;

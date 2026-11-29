@@ -1,5 +1,5 @@
 
-{{Caso de Prueba Nro74: Codigo complejo totalmente correcto sobre TP1, TP2, TP3 y TP4}}
+{{Caso de Prueba Nro80: Codigo complejo totalmente correcto sobre TP1, TP2, TP3 y TP4}}
 {{Comportamiento Esperado del Compilador: Tira de tokens completa, 0 errores y 0 warnings.}}
 
 programa_correcto;

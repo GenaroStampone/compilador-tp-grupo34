@@ -45,14 +45,13 @@ begin
     res_entero := estado_enum = 1$us;
 
     {{Intentar asignar a un MÉTODO de clase sin invocarlo}}
-    res_doble := mi_cuenta.obtener_saldo = 100.0d+0;
+    res_doble := mi_cuenta.obtener_saldo(1$us) = 100.0d+0;
 
     {{Incompatibilidad de tipos en '=' (asignar un 'doublef' a una variable 'ushortint')}}
     res_entero := val_entero_a = val_doble_a + 5.0d+0;
 
     {{Incompatibilidad de tipos en '=' dentro de la condición de un IF}}
     if (val_entero_a = val_doble_b == 10$us)
-    begin
         res_entero := 1$us;
     end_if;
 
