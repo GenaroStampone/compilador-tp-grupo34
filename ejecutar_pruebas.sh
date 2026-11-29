@@ -48,7 +48,7 @@ while IFS= read -r archivo; do
     ((TOTAL++))
     rm -f salida.wat salida.wasm
 
-    SALIDA_COMP=$(./compilador "$archivo" 2>&1)
+    SALIDA_COMP=$(java -jar compilador.jar "$archivo" 2>&1)
     RET_COMP=$?
 
     # Detectar si Java crasheó con una excepción no controlada
