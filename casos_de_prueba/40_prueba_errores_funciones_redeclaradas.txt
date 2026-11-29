@@ -5,7 +5,7 @@ programa_incorrecto;
 
 class procesador_datos 
     begin 
-        ushortint a
+        ushortint a;
     end; 
 
 ushortint function f_global(ushortint a) 

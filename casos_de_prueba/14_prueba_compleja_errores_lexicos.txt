@@ -11,7 +11,7 @@ BEGIN
     entero_corto := 300$us;
     flotante_doble := 1.0d+309;
     variable valida de retorno }
-    var_v@lida := 11$us;
+    var_inv@lida := 11$us;
     var_valida := 204$us;
     { variable invalida
     var_valida := -2$us;
@@ -19,6 +19,6 @@ BEGIN
         variable de retorno
     flotante_doble := 2.0;
     { variable invalida
-    var_v@lida := 2$us;
+    var_inv@lida := 2$us;
     {{ fin del programa
 end;

@@ -16,7 +16,7 @@ class clase_servidor
         doublef carga_trabajo; 
         private ushortint puerto_privado; 
         {{Falta ';' al final de la declaración 'friend'}} 
-        friend auditor_seguridad 
+        friend auditor_seguridad;
         friend funcion_revisora; 
         private ushortint calcular_hash(ushortint val) 
             begin 
@@ -30,7 +30,7 @@ class auditor_seguridad
     end; 
 
 {{Declaración de función con error sintactico en lista de parámetros formales}}
-ushortint function funcion_revisora(ushortint p1, doublef, p2) 
+ushortint function funcion_revisora(ushortint p1, doublef p2) 
     ushortint contador_local; 
     begin 
         contador_local := p1; 
@@ -53,10 +53,10 @@ begin
 
     {{Falta ']' de cierre en el acceso posicional al atributo}}
     srv[0$us := 12.5d+0; 
-    srv.carga_trabajo := 10.0d+0;
+    srv[0$us] := 10.0d+0;
 
     {{Uso de ':=' en lugar de '=' en asignación de parámetro}} 
-    v_int1 := funcion_revisora(v_int1 := 5$us, v_doble, v_int2) [1$us, 2$us, 4$us];
+    v_int1 := funcion_revisora(v_int1 := 5$us, v_doble, v_int2) [1$us, 2$us, 3$us];
 
     {{Invocación válida sin corchetes para confirmar recuperación sintáctica}} 
     v_int2 := funcion_revisora(v_int1, v_doble); 
