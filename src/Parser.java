@@ -502,7 +502,7 @@ final static String yyrule[] = {
 "constante : CTE_DOUBLEF",
 };
 
-//#line 655 "gramatica.y"
+//#line 663 "gramatica.y"
 
 /* ============================================================================
    CÓDIGO JAVA DE SOPORTE DEL PARSER
@@ -1020,21 +1020,23 @@ case 1:
         NodoArbol decls = (NodoArbol) val_peek(4).obj;
         NodoArbol cuerpo = (NodoArbol) val_peek(2).obj;
         NodoArbol raiz = gen.crearNodoAST("PROGRAMA", nombre, decls);
-        raiz.setTer(cuerpo);
+        if (raiz != null){
+          raiz.setTer(cuerpo);
+        }
         gen.setRaizAST(raiz);
         yyval = new ParserVal(raiz);
       }
 break;
 case 4:
-//#line 50 "gramatica.y"
+//#line 52 "gramatica.y"
 { yyval = new ParserVal(secuencia((NodoArbol) val_peek(1).obj, (NodoArbol) val_peek(0).obj)); }
 break;
 case 5:
-//#line 52 "gramatica.y"
+//#line 54 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
 case 10:
-//#line 61 "gramatica.y"
+//#line 63 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Declaración inválida; se resincroniza en ';'.");
@@ -1042,19 +1044,19 @@ case 10:
       }
 break;
 case 11:
-//#line 69 "gramatica.y"
+//#line 71 "gramatica.y"
 { yyval = new ParserVal((Object) "USHORTINT"); }
 break;
 case 12:
-//#line 70 "gramatica.y"
+//#line 72 "gramatica.y"
 { yyval = new ParserVal((Object) "DOUBLEF"); }
 break;
 case 13:
-//#line 71 "gramatica.y"
+//#line 73 "gramatica.y"
 { yyval = new ParserVal((Object) ((RegistroTS) val_peek(0).obj).getLexema()); }
 break;
 case 14:
-//#line 76 "gramatica.y"
+//#line 78 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = new ArrayList<>();
         lista.add((RegistroTS) val_peek(0).obj);
@@ -1062,7 +1064,7 @@ case 14:
       }
 break;
 case 15:
-//#line 82 "gramatica.y"
+//#line 84 "gramatica.y"
 {
         @SuppressWarnings("unchecked")
         ArrayList<RegistroTS> lista = (ArrayList<RegistroTS>) val_peek(2).obj;
@@ -1071,7 +1073,7 @@ case 15:
       }
 break;
 case 16:
-//#line 92 "gramatica.y"
+//#line 94 "gramatica.y"
 {
         ArrayList<RegistroTS> regs = declararListaVariables((String) val_peek(2).obj,
                 (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "public");
@@ -1082,7 +1084,7 @@ case 16:
       }
 break;
 case 17:
-//#line 105 "gramatica.y"
+//#line 107 "gramatica.y"
 {
         RegistroTS regID = (RegistroTS) val_peek(5).obj;
         String nombreTipo = regID.getLexema();
@@ -1115,7 +1117,7 @@ case 17:
       }
 break;
 case 18:
-//#line 139 "gramatica.y"
+//#line 141 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = new ArrayList<>();
         lista.add((RegistroTS) val_peek(0).obj);
@@ -1123,7 +1125,7 @@ case 18:
       }
 break;
 case 19:
-//#line 145 "gramatica.y"
+//#line 147 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = (ArrayList<RegistroTS>) val_peek(2).obj;
         lista.add((RegistroTS) val_peek(0).obj);
@@ -1131,14 +1133,14 @@ case 19:
       }
 break;
 case 20:
-//#line 154 "gramatica.y"
+//#line 156 "gramatica.y"
 {
         NodoArbol n = (NodoArbol) val_peek(0).obj;
         yyval = new ParserVal(n.getRegTS());
       }
 break;
 case 21:
-//#line 159 "gramatica.y"
+//#line 161 "gramatica.y"
 {
         aplicarSignoNegativo(val_peek(0));
         NodoArbol n = (NodoArbol) val_peek(0).obj;
@@ -1146,7 +1148,7 @@ case 21:
       }
 break;
 case 22:
-//#line 169 "gramatica.y"
+//#line 171 "gramatica.y"
 {
         InfoFuncion info = (InfoFuncion) val_peek(5).obj;
         NodoArbol decls = (NodoArbol) val_peek(4).obj;
@@ -1155,14 +1157,14 @@ case 22:
       }
 break;
 case 23:
-//#line 179 "gramatica.y"
+//#line 181 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "nombre_funcion", "public"));
       }
 break;
 case 24:
-//#line 184 "gramatica.y"
+//#line 186 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Parámetros formales inválidos en la función; se resincroniza al cerrar paréntesis.");
@@ -1170,7 +1172,7 @@ case 24:
       }
 break;
 case 25:
-//#line 193 "gramatica.y"
+//#line 195 "gramatica.y"
 {
         ArrayList<ParametroFormal> lista = new ArrayList<>();
         lista.add(new ParametroFormal(((RegistroTS) val_peek(0).obj).getLexema(), (String) val_peek(1).obj));
@@ -1178,7 +1180,7 @@ case 25:
       }
 break;
 case 26:
-//#line 199 "gramatica.y"
+//#line 201 "gramatica.y"
 {
         ArrayList<ParametroFormal> lista = (ArrayList<ParametroFormal>) val_peek(3).obj;
         lista.add(new ParametroFormal(((RegistroTS) val_peek(0).obj).getLexema(), (String) val_peek(1).obj));
@@ -1186,7 +1188,7 @@ case 26:
       }
 break;
 case 27:
-//#line 210 "gramatica.y"
+//#line 212 "gramatica.y"
 {
         RegistroTS regClase = (RegistroTS) val_peek(2).obj;
         controlAmbitos.cerrarAmbito();
@@ -1201,7 +1203,7 @@ case 27:
       }
 break;
 case 28:
-//#line 226 "gramatica.y"
+//#line 228 "gramatica.y"
 {
         String nombre = ((RegistroTS) val_peek(0).obj).getLexema();
         String clave = nombre + ":" + controlAmbitos.getAmbitoActual();
@@ -1219,29 +1221,29 @@ case 28:
       }
 break;
 case 29:
-//#line 245 "gramatica.y"
+//#line 247 "gramatica.y"
 { procesarHerencia((List<RegistroTS>) val_peek(1).obj); }
 break;
 case 30:
-//#line 247 "gramatica.y"
+//#line 249 "gramatica.y"
 { }
 break;
 case 34:
-//#line 261 "gramatica.y"
+//#line 263 "gramatica.y"
 {
         declararListaVariables((String) val_peek(2).obj, (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "public");
         registrarEstructura("Atributo de clase");
       }
 break;
 case 35:
-//#line 266 "gramatica.y"
+//#line 268 "gramatica.y"
 {
         declararListaVariables((String) val_peek(2).obj, (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "private");
         registrarEstructura("Atributo privado de clase");
       }
 break;
 case 36:
-//#line 271 "gramatica.y"
+//#line 273 "gramatica.y"
 {
         InfoFuncion info = (InfoFuncion) val_peek(5).obj;
         cerrarFuncion(info, (NodoArbol) val_peek(4).obj, (NodoArbol) val_peek(2).obj);
@@ -1249,79 +1251,79 @@ case 36:
       }
 break;
 case 37:
-//#line 277 "gramatica.y"
+//#line 279 "gramatica.y"
 {
         registrarAmigo(((RegistroTS) val_peek(1).obj).getLexema());
         registrarEstructura("Declaración friend");
       }
 break;
 case 38:
-//#line 282 "gramatica.y"
+//#line 284 "gramatica.y"
 {
         procesarHerencia((List<RegistroTS>) val_peek(1).obj);
         registrarEstructura("Herencia");
       }
 break;
 case 39:
-//#line 287 "gramatica.y"
+//#line 289 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Miembro de clase inválido; se resincroniza en ';'.");
       }
 break;
 case 40:
-//#line 295 "gramatica.y"
+//#line 297 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "public"));
       }
 break;
 case 41:
-//#line 300 "gramatica.y"
+//#line 302 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "private"));
       }
 break;
 case 42:
-//#line 305 "gramatica.y"
+//#line 307 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(4).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "public"));
       }
 break;
 case 43:
-//#line 310 "gramatica.y"
+//#line 312 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(4).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "private"));
       }
 break;
 case 44:
-//#line 320 "gramatica.y"
+//#line 322 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 45:
-//#line 322 "gramatica.y"
+//#line 324 "gramatica.y"
 {
         yyval = val_peek(2);
         registrarEstructura("Bloque compuesto");
       }
 break;
 case 46:
-//#line 330 "gramatica.y"
+//#line 332 "gramatica.y"
 { yyval = new ParserVal(secuencia((NodoArbol) val_peek(1).obj, (NodoArbol) val_peek(0).obj)); }
 break;
 case 47:
-//#line 332 "gramatica.y"
+//#line 334 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
 case 49:
-//#line 338 "gramatica.y"
+//#line 340 "gramatica.y"
 { yyval = val_peek(1); }
 break;
 case 53:
-//#line 343 "gramatica.y"
+//#line 345 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Sentencia inválida; se resincroniza en ';'.");
@@ -1329,7 +1331,7 @@ case 53:
       }
 break;
 case 54:
-//#line 352 "gramatica.y"
+//#line 354 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(3).obj).getLexema());
         if (reg == null) {
@@ -1346,7 +1348,7 @@ case 54:
       }
 break;
 case 55:
-//#line 367 "gramatica.y"
+//#line 369 "gramatica.y"
 {
         String nombreObjeto = ((RegistroTS) val_peek(6).obj).getLexema();
         RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
@@ -1372,7 +1374,7 @@ case 55:
       }
 break;
 case 56:
-//#line 394 "gramatica.y"
+//#line 396 "gramatica.y"
 {
         NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(5).obj, null);
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(3).obj, (NodoArbol) val_peek(2).obj);
@@ -1382,15 +1384,15 @@ case 56:
       }
 break;
 case 57:
-//#line 405 "gramatica.y"
+//#line 407 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 58:
-//#line 407 "gramatica.y"
+//#line 409 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
 case 59:
-//#line 411 "gramatica.y"
+//#line 413 "gramatica.y"
 { 
         NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(3).obj, null); 
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(0).obj, null); 
@@ -1400,7 +1402,7 @@ case 59:
     }
 break;
 case 60:
-//#line 418 "gramatica.y"
+//#line 420 "gramatica.y"
 { 
         yyerrflag = 0; /* Reinicia la bandera interna de error en BYACC/J (equivalente a yyerrok en Java) */
         yyerror("[RECUPERACIÓN] Error sintáctico en la condición del WHILE; resincronizado en REPEAT."); 
@@ -1411,7 +1413,7 @@ case 60:
     }
 break;
 case 61:
-//#line 429 "gramatica.y"
+//#line 431 "gramatica.y"
 {
         if (pilaTiposRetorno.isEmpty()) {
           errorSemantico("Sentencia 'ret' fuera de una función.");
@@ -1426,7 +1428,7 @@ case 61:
       }
 break;
 case 62:
-//#line 445 "gramatica.y"
+//#line 447 "gramatica.y"
 {
         NodoArbol hoja = gen.crearHojaAST((RegistroTS) val_peek(1).obj);
         NodoArbol nodo = gen.crearNodoAST("POUT", hoja, null);
@@ -1435,7 +1437,7 @@ case 62:
       }
 break;
 case 63:
-//#line 452 "gramatica.y"
+//#line 454 "gramatica.y"
 {
         NodoArbol nodo = gen.crearNodoAST("POUT", (NodoArbol) val_peek(1).obj, null);
         registrarEstructura("Sentencia POUT (expresión)");
@@ -1443,7 +1445,7 @@ case 63:
       }
 break;
 case 64:
-//#line 463 "gramatica.y"
+//#line 465 "gramatica.y"
 {
         NodoArbol nodo = gen.verificarYConvertirTipos((String) val_peek(1).obj,
                 (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea());
@@ -1451,47 +1453,47 @@ case 64:
       }
 break;
 case 65:
-//#line 471 "gramatica.y"
+//#line 473 "gramatica.y"
 { yyval = new ParserVal((Object) "=="); }
 break;
 case 66:
-//#line 472 "gramatica.y"
+//#line 474 "gramatica.y"
 { yyval = new ParserVal((Object) "!="); }
 break;
 case 67:
-//#line 473 "gramatica.y"
+//#line 475 "gramatica.y"
 { yyval = new ParserVal((Object) ">="); }
 break;
 case 68:
-//#line 474 "gramatica.y"
+//#line 476 "gramatica.y"
 { yyval = new ParserVal((Object) "<="); }
 break;
 case 69:
-//#line 475 "gramatica.y"
+//#line 477 "gramatica.y"
 { yyval = new ParserVal((Object) ">"); }
 break;
 case 70:
-//#line 476 "gramatica.y"
+//#line 478 "gramatica.y"
 { yyval = new ParserVal((Object) "<"); }
 break;
 case 71:
-//#line 481 "gramatica.y"
+//#line 483 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("+", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
 case 72:
-//#line 483 "gramatica.y"
+//#line 485 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("-", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
 case 73:
-//#line 485 "gramatica.y"
+//#line 487 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("*", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
 case 74:
-//#line 487 "gramatica.y"
+//#line 489 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("/", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
 case 75:
-//#line 489 "gramatica.y"
+//#line 491 "gramatica.y"
 {
         NodoArbol expr = (NodoArbol) val_peek(0).obj;
         if (expr != null && expr.getRegTS() != null) {
@@ -1505,11 +1507,11 @@ case 75:
       }
 break;
 case 76:
-//#line 501 "gramatica.y"
+//#line 503 "gramatica.y"
 { yyval = val_peek(1); }
 break;
 case 77:
-//#line 503 "gramatica.y"
+//#line 505 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(2).obj).getLexema());
         if (reg == null) {
@@ -1526,7 +1528,7 @@ case 77:
       }
 break;
 case 78:
-//#line 518 "gramatica.y"
+//#line 520 "gramatica.y"
 {
         RegistroTS regFunc = buscarFuncionVisible(((RegistroTS) val_peek(4).obj).getLexema());
         if (regFunc == null) {
@@ -1540,37 +1542,43 @@ case 78:
       }
 break;
 case 79:
-//#line 530 "gramatica.y"
+//#line 532 "gramatica.y"
 {
-        String nombreObjeto = ((RegistroTS) val_peek(6).obj).getLexema();
-        String nombreMetodo = ((RegistroTS) val_peek(4).obj).getLexema();
-        RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
-        if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
-          errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es de un tipo con métodos.");
+        if (val_peek(6).obj == null || val_peek(4).obj == null) {
           yyval = new ParserVal((Object) null);
         } else {
-          String tipoClase = regObjeto.getTipoToken();
-          RegistroTS regMetodo = ts.buscarMetodoEnHerencia(tipoClase, nombreMetodo);
-          if (regMetodo == null) {
-            errorSemantico("El método '" + nombreMetodo + "' no existe en la clase '" + tipoClase + "' ni en su herencia.");
+          String nombreObjeto = ((RegistroTS) val_peek(6).obj).getLexema();
+          String nombreMetodo = ((RegistroTS) val_peek(4).obj).getLexema();
+          RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
+          if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
+            errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es de un tipo con métodos.");
             yyval = new ParserVal((Object) null);
           } else {
-            RegistroTS regClase = ts.buscar(tipoClase + ":main");
-            if (regClase != null && !ts.tienePermisoAcceso(regClase, regMetodo, controlAmbitos.getAmbitoActual())) {
-              errorSemantico("Acceso denegado: el método '" + nombreMetodo + "' es privado en '" + tipoClase + "'.");
+            String tipoClase = regObjeto.getTipoToken();
+            RegistroTS regMetodo = ts.buscarMetodoEnHerencia(tipoClase, nombreMetodo);
+            if (regMetodo == null) {
+              errorSemantico("El método '" + nombreMetodo + "' no existe en la clase '" + tipoClase + "' ni en su herencia.");
               yyval = new ParserVal((Object) null);
             } else {
-              NodoArbol nodo = gen.crearInvocacion(regMetodo, (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea());
-              nodo.setTer(gen.crearHojaAST(regObjeto));
-              registrarEstructura("Invocación de método");
-              yyval = new ParserVal(nodo);
+              RegistroTS regClase = ts.buscar(tipoClase + ":main");
+              if (regClase != null && !ts.tienePermisoAcceso(regClase, regMetodo, controlAmbitos.getAmbitoActual())) {
+                errorSemantico("Acceso denegado: el método '" + nombreMetodo + "' es privado en '" + tipoClase + "'.");
+                yyval = new ParserVal((Object) null);
+              } else {
+                NodoArbol nodo = gen.crearInvocacion(regMetodo, (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea());
+                if (nodo != null){
+                  nodo.setTer(gen.crearHojaAST(regObjeto));
+                }
+                registrarEstructura("Invocación de método");
+                yyval = new ParserVal(nodo);
+              }
             }
           }
         }
       }
 break;
 case 80:
-//#line 558 "gramatica.y"
+//#line 566 "gramatica.y"
 {
         String nombreObjeto = ((RegistroTS) val_peek(3).obj).getLexema();
         RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
@@ -1591,7 +1599,7 @@ case 80:
       }
 break;
 case 81:
-//#line 577 "gramatica.y"
+//#line 585 "gramatica.y"
 {
         String lexemaVar = ((RegistroTS) val_peek(0).obj).getLexema();
         RegistroTS reg = buscarVariableVisibilidad(lexemaVar);
@@ -1610,11 +1618,11 @@ case 81:
       }
 break;
 case 82:
-//#line 594 "gramatica.y"
+//#line 602 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 83:
-//#line 599 "gramatica.y"
+//#line 607 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(0).obj).getLexema());
         if (reg == null) {
@@ -1626,58 +1634,58 @@ case 83:
       }
 break;
 case 84:
-//#line 609 "gramatica.y"
+//#line 617 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 85:
-//#line 611 "gramatica.y"
+//#line 619 "gramatica.y"
 {
         aplicarSignoNegativo(val_peek(0));
         yyval = val_peek(0);
       }
 break;
 case 86:
-//#line 619 "gramatica.y"
+//#line 627 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 87:
-//#line 621 "gramatica.y"
+//#line 629 "gramatica.y"
 {
         NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
         yyval = new ParserVal(nodo);
       }
 break;
 case 88:
-//#line 629 "gramatica.y"
+//#line 637 "gramatica.y"
 { yyval = val_peek(1); }
 break;
 case 89:
-//#line 631 "gramatica.y"
+//#line 639 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
 case 90:
-//#line 636 "gramatica.y"
+//#line 644 "gramatica.y"
 { yyval = val_peek(0); }
 break;
 case 91:
-//#line 638 "gramatica.y"
+//#line 646 "gramatica.y"
 {
         NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
         yyval = new ParserVal(nodo);
       }
 break;
 case 92:
-//#line 646 "gramatica.y"
+//#line 654 "gramatica.y"
 { yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj)); }
 break;
 case 93:
-//#line 648 "gramatica.y"
+//#line 656 "gramatica.y"
 {
         validarConstanteDoublef(val_peek(0));
         yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj));
       }
 break;
-//#line 1604 "Parser.java"
+//#line 1612 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

@@ -34,7 +34,9 @@ programa
         NodoArbol decls = (NodoArbol) $3.obj;
         NodoArbol cuerpo = (NodoArbol) $5.obj;
         NodoArbol raiz = gen.crearNodoAST("PROGRAMA", nombre, decls);
-        raiz.setTer(cuerpo);
+        if (raiz != null){
+          raiz.setTer(cuerpo);
+        }
         gen.setRaizAST(raiz);
         $$ = new ParserVal(raiz);
       }
@@ -528,28 +530,34 @@ expresion
       }
     | ID '.' ID '(' lista_expresiones ')' orden_opcional
       {
-        String nombreObjeto = ((RegistroTS) $1.obj).getLexema();
-        String nombreMetodo = ((RegistroTS) $3.obj).getLexema();
-        RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
-        if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
-          errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es de un tipo con métodos.");
+        if ($1.obj == null || $3.obj == null) {
           $$ = new ParserVal((Object) null);
         } else {
-          String tipoClase = regObjeto.getTipoToken();
-          RegistroTS regMetodo = ts.buscarMetodoEnHerencia(tipoClase, nombreMetodo);
-          if (regMetodo == null) {
-            errorSemantico("El método '" + nombreMetodo + "' no existe en la clase '" + tipoClase + "' ni en su herencia.");
+          String nombreObjeto = ((RegistroTS) $1.obj).getLexema();
+          String nombreMetodo = ((RegistroTS) $3.obj).getLexema();
+          RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
+          if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
+            errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es de un tipo con métodos.");
             $$ = new ParserVal((Object) null);
           } else {
-            RegistroTS regClase = ts.buscar(tipoClase + ":main");
-            if (regClase != null && !ts.tienePermisoAcceso(regClase, regMetodo, controlAmbitos.getAmbitoActual())) {
-              errorSemantico("Acceso denegado: el método '" + nombreMetodo + "' es privado en '" + tipoClase + "'.");
+            String tipoClase = regObjeto.getTipoToken();
+            RegistroTS regMetodo = ts.buscarMetodoEnHerencia(tipoClase, nombreMetodo);
+            if (regMetodo == null) {
+              errorSemantico("El método '" + nombreMetodo + "' no existe en la clase '" + tipoClase + "' ni en su herencia.");
               $$ = new ParserVal((Object) null);
             } else {
-              NodoArbol nodo = gen.crearInvocacion(regMetodo, (NodoArbol) $5.obj, (NodoArbol) $7.obj, lexico.getNroLinea());
-              nodo.setTer(gen.crearHojaAST(regObjeto));
-              registrarEstructura("Invocación de método");
-              $$ = new ParserVal(nodo);
+              RegistroTS regClase = ts.buscar(tipoClase + ":main");
+              if (regClase != null && !ts.tienePermisoAcceso(regClase, regMetodo, controlAmbitos.getAmbitoActual())) {
+                errorSemantico("Acceso denegado: el método '" + nombreMetodo + "' es privado en '" + tipoClase + "'.");
+                $$ = new ParserVal((Object) null);
+              } else {
+                NodoArbol nodo = gen.crearInvocacion(regMetodo, (NodoArbol) $5.obj, (NodoArbol) $7.obj, lexico.getNroLinea());
+                if (nodo != null){
+                  nodo.setTer(gen.crearHojaAST(regObjeto));
+                }
+                registrarEstructura("Invocación de método");
+                $$ = new ParserVal(nodo);
+              }
             }
           }
         }
