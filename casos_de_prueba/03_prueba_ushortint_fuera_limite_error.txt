@@ -3,10 +3,9 @@
 
 programa_incorrecto;
 
-USHORTINT error_1, error_2, error_3, error_4;
+USHORTINT error_2, error_3, error_4;
 
 BEGIN 
-    error_1 := -1$us;
     error_2 := -302$us;
     error_3 := 256$us;
     error_4 := 502$us;
