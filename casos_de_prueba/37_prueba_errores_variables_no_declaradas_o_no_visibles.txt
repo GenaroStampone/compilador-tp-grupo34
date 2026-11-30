@@ -45,5 +45,5 @@ begin
     total_global := total_global + recargo;
 
     {{Variable usada antes de ser declarada en el mismo ámbito global}} 
-    total_global := variable_declarada_tarde;
+    total_global := var_no_declarada;
 end;
