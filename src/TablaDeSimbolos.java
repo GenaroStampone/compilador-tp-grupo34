@@ -389,7 +389,12 @@ public class TablaDeSimbolos {
         System.out.println(lineaSeparadora);
 
         for (RegistroTS reg : tabla.values()) { 
-            imprimirRegistro(reg); 
+            boolean tieneUso = (reg.getUso() != null);
+            boolean esConstanteOCadena = (reg.getTipoToken() != null &&
+                                         (reg.getTipoToken().contains("CTE") || reg.getTipoToken().contains("CADENA")));
+            if (tieneUso || esConstanteOCadena) {
+                imprimirRegistro(reg);
+            } 
         } 
         System.out.println(lineaEncabezado + "\n"); 
     }

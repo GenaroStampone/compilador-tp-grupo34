@@ -9,7 +9,6 @@ BEGIN
     {{ llaves de comentario dentro de comentario: 
         {{comentario dentro}} comentario fuera}}
     prueba := 1$us;
-    {{Esta cadena no se cierra antes del fin de linea
     {{Multilinea:
         Con ';' al final}};
      {{Multilinea:

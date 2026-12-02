@@ -3,7 +3,8 @@
 
 programa_incorrecto;
 
-DOUBLEF constante_con_mas_de_veintidos_caracteres, EN_MAYUSCULA, CoMbInAdO, @_valor_extraño, sin_decimal_1, sin_decimal_2, sin_decimal_3;
+DOUBLEF EN_MAYUSCULA, CoMbInAdO, @_valor_extraño, sin_decimal_1, sin_decimal_2, sin_decimal_3;
+DOUBLEF constante_con_mas_de_veintidos_caracteres;
 
 begin
     constante_con_mas_de_veintidos_caracteres := 1.0;

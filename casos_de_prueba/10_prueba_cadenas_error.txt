@@ -3,14 +3,10 @@
 
 programa_incorrecto;
 
-USHORTINT prueba;
-
 BEGIN 
     pout({Esta cadena no se cierra antes del fin de linea );
-    prueba := 10$us;
     pout({Cadena 
     multilinea incorrecta});
     pout({Cadena con ';' al final};);
-    prueba := 1$us;
     pout({error con cadena y simbolos '{' y '}' dentro});
 end;

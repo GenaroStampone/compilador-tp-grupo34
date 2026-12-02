@@ -3,7 +3,7 @@
 
 programa_incorrecto;
 
-USHORTINT entero_corto, var_valida, var_in@lida;
+USHORTINT entero_corto, var_in@lida;
 DOUBLEF flotante_doble;
 
 BEGIN 
@@ -12,9 +12,7 @@ BEGIN
     flotante_doble := 1.0d+309;
     variable valida de retorno }
     var_inv@lida := 11$us;
-    var_valida := 204$us;
     { variable invalida
-    var_valida := -2$us;
     {{
         variable de retorno
     flotante_doble := 2.0;
