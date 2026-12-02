@@ -55,6 +55,12 @@ begin
     {{Pasar una constante que NO pertenece a la enumeración del parámetro formal}}
     res_entero := procesar_jornada(9$us);
 
+    {{Caso valido donde se le pasa un entero perteneciente al typedef 'dias_habiles'}}
+    res_entero := procesar_jornada(4$us);
+
+    {{Caso valido donde se le pasa un parametro del mismo typedef 'dias_habiles'}}
+    res_entero := procesar_jornada(mi_dia);
+
     {{Pasar una variable de un 'typedef' incompatible}}
     res_entero := procesar_jornada(mi_par);
 end;

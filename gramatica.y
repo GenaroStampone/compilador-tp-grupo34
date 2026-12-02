@@ -925,7 +925,7 @@ private void registrarAmigo(String nombreAmigo) {
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
     if (indice != null) { 
-      String tipo = tipoBaseDe(obtenerTipoDato(indice)); 
+      String tipo = gen.tipoBaseDe(gen.obtenerTipoDato(indice)); 
       if (tipo != null && !tipo.equalsIgnoreCase("USHORTINT")) { 
         return true; 
       } 

@@ -441,47 +441,76 @@ public class GeneradorCodigoIntermedio {
                     + regFunc.getNombreSimple() + "': esperados " + formales.size()
                     + ", recibidos " + reales.size() + ".");
         }
-
         int cantidad = Math.min(reales.size(), formales.size());
         for (int i = 0; i < cantidad; i++) {
             String tipoFormal = formales.get(i).getTipo();
             NodoArbol nodoReal = reales.get(i);
-            String tipoReal = obtenerTipoDato(reales.get(i));
+            String tipoReal = obtenerTipoDato(nodoReal);
             String baseFormal = tipoBaseDe(tipoFormal);
             String baseReal = tipoBaseDe(tipoReal);
-            RegistroTS regTypedefFormal = tablaSimbolos.buscar(tipoFormal);
-            if (regTypedefFormal != null && "TYPEDEF".equalsIgnoreCase(regTypedefFormal.getUso())) { 
-                RegistroTS cteReal = obtenerConstanteNumerica(nodoReal); 
-                if (cteReal != null) { 
-                    List<Double> valoresPermitidos = regTypedefFormal.getValoresEnum();
-                if (valoresPermitidos == null || !valoresPermitidos.contains(cteReal.getValorNum())) {
+            RegistroTS regTypedefFormal = buscarTypedef(tipoFormal, regFunc);
+            RegistroTS regTypedefReal = buscarTypedef(tipoReal, regFunc);
+
+            if (esTypedefValido(regTypedefFormal)) {
+                boolean requiereConversion = false;
+                if (baseFormal.equalsIgnoreCase("DOUBLEF") && baseReal.equalsIgnoreCase("USHORTINT")) {
+                    requiereConversion = true;
+                } else if (!baseFormal.equalsIgnoreCase(baseReal)) {
                     registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
-                            + regFunc.getNombreSimple() + "' espera un valor de la enumeración '"
-                            + tipoFormal + "', pero se recibió la constante '" + cteReal.getLexema() + "'.");
+                            + regFunc.getNombreSimple() + "' espera el tipo enumerado '" + tipoFormal
+                            + "' (base " + baseFormal + "), pero se recibió '" + tipoReal
+                            + "' (base " + baseReal + ").");
+                    continue;
                 }
-            } else {
+
+                RegistroTS cteReal = obtenerConstanteNumerica(nodoReal);
+                Double valorConstante = (cteReal != null) ? cteReal.getValorNum() : null;
+
+                if (valorConstante != null) {
+                    if (!perteneceAEnum(regTypedefFormal, valorConstante)) {
+                        registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
+                                + regFunc.getNombreSimple() + "' espera un valor de la enumeración '"
+                                + tipoFormal + "', pero la constante '" + cteReal.getLexema()
+                                + "' no pertenece a ella.");
+                        continue;
+                    }
+                    if (requiereConversion) {
+                        NodoArbol conv = crearNodoAST("ItoD", nodoReal, null);
+                        conv.setTipoToken("DOUBLEF");
+                        reales.set(i, conv);
+                    }
+                } else {
+                    // --- ACA IBA EL BLOQUE ---
+                    boolean mismoTypedef = (regTypedefReal != null)
+                            && regTypedefFormal.getLexema().equalsIgnoreCase(regTypedefReal.getLexema());
+
+                    if (!mismoTypedef) {
+                        registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
+                                + regFunc.getNombreSimple() + "' espera un argumento de tipo enumerado '"
+                                + tipoFormal + "', pero se recibió '" + tipoReal + "'.");
+                        continue;
+                    }
+
+                    if (requiereConversion) {
+                        NodoArbol conv = crearNodoAST("ItoD", nodoReal, null);
+                        conv.setTipoToken("DOUBLEF");
+                        reales.set(i, conv);
+                    }
+                }
+            } else if (esTipoObjeto(tipoFormal) || esTipoObjeto(tipoReal)) {
                 if (!tipoFormal.equalsIgnoreCase(tipoReal)) {
                     registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
-                            + regFunc.getNombreSimple() + "' espera un argumento de tipo '" + tipoFormal
+                            + regFunc.getNombreSimple() + "' espera '" + tipoFormal
                             + "' y se recibió '" + tipoReal + "'.");
                 }
-            }
-        }
-            else if (baseFormal.equalsIgnoreCase("DOUBLEF") && baseReal.equalsIgnoreCase("USHORTINT")) {
-                NodoArbol conv = crearNodoAST("ItoD", reales.get(i), null);
+            } else if (baseFormal.equalsIgnoreCase("DOUBLEF") && baseReal.equalsIgnoreCase("USHORTINT")) {
+                NodoArbol conv = crearNodoAST("ItoD", nodoReal, null);
                 conv.setTipoToken("DOUBLEF");
                 reales.set(i, conv);
-            } else if (tipoFormal.equalsIgnoreCase(tipoReal)) {
-                // compatible
-            } else if (esTipoObjeto(tipoFormal) && esTipoObjeto(tipoReal)) {
-                if (!tipoFormal.equalsIgnoreCase(tipoReal)) {
-                    registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
-                            + regFunc.getNombreSimple() + "' espera un objeto de tipo '" + tipoFormal
-                            + "' y se recibió '" + tipoReal + "'.");
-                }
-            } else if (baseFormal.equalsIgnoreCase(baseReal)) {
-                // enums compatibles por tipo base
+            } else if (tipoFormal.equalsIgnoreCase(tipoReal) || baseFormal.equalsIgnoreCase(baseReal)) {
+                // compatible (tipoFormal es tipo básico)
             } else {
+                // --- ESTE VUELVE A SER EL ERROR GENERICO DE TIPOS ---
                 registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
                         + regFunc.getNombreSimple() + "' espera '" + tipoFormal
                         + "' y se recibió '" + tipoReal + "'.");
@@ -493,7 +522,7 @@ public class GeneradorCodigoIntermedio {
             desarmarOrden(orden, posiciones);
             if (posiciones.size() != reales.size()) {
                 registrarErrorSemantico(nroLinea, "La lista de orden tiene " + posiciones.size()
-                        + " elementos, pero la invocación tiene " + reales.size() + " parámetros.");
+                    + " elementos, pero la invocación tiene " + reales.size() + " parámetros.");
             }
             for (int pos : posiciones) {
                 if (pos < 1 || pos > reales.size()) {
@@ -512,6 +541,51 @@ public class GeneradorCodigoIntermedio {
         nodo.setTipoToken(regFunc.getTipoToken());
         return nodo;
     }
+
+    private boolean perteneceAEnum(RegistroTS regTypedef, double valor) {
+        List<Double> valores = regTypedef.getValoresEnum();
+        if (valores == null) return false;
+        for (Double v : valores) {
+            if (Math.abs(v - valor) < 0.00001) return true;
+        }
+        return false;
+    }
+
+private RegistroTS buscarTypedef(String nombreTipo, RegistroTS regFunc) {
+    if (nombreTipo == null) return null;
+
+    // 1. Por si nombreTipo ya viene mangled con ámbito (ej. "miEnum:main:ClaseA")
+    RegistroTS reg = tablaSimbolos.buscar(nombreTipo);
+    if (esTypedefValido(reg)) return reg;
+
+    // 2. Buscar usando tu buscarTipoVisible desde el ámbito actual
+    // (Cambiá null por el método que arma los candidatos donde ya llamás a buscarTipoVisible)
+    List<String> candidatosActuales = null; // ej: generarCandidatos(nombreTipo);
+    reg = tablaSimbolos.buscarTipoVisible(nombreTipo, candidatosActuales);
+    if (esTypedefValido(reg)) return reg;
+
+    // 3. Fallback: armar candidatos a partir del ámbito donde se declaró la función/método
+    if (regFunc != null && regFunc.getLexema() != null) {
+        int primerDosPuntos = regFunc.getLexema().indexOf(':');
+        if (primerDosPuntos >= 0) {
+            List<String> candidatosFunc = new ArrayList<>();
+            String ambito = regFunc.getLexema().substring(primerDosPuntos);
+            while (ambito != null && !ambito.isEmpty()) {
+                candidatosFunc.add(nombreTipo + ambito);
+                int ultimo = ambito.lastIndexOf(':');
+                ambito = (ultimo > 0) ? ambito.substring(0, ultimo) : null;
+            }
+            reg = tablaSimbolos.buscarTipoVisible(nombreTipo, candidatosFunc);
+            if (esTypedefValido(reg)) return reg;
+        }
+    }
+
+    return null;
+}
+
+private boolean esTypedefValido(RegistroTS reg) {
+    return reg != null && (reg.esTipoEnum() || "TYPEDEF".equalsIgnoreCase(reg.getUso()));
+}
 
     private void desarmarExpresiones(NodoArbol nodo, List<NodoArbol> lista) {
         if (nodo == null) return;
