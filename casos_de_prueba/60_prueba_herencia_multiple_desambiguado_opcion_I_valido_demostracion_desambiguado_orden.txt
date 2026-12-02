@@ -83,23 +83,75 @@ doublef res_doble;
 
 begin
     aux := 0$us;
+    pout({--- OBJETO A (extends alfa, beta) ---});
+
     obj_a[1$us] := 10$us;
+    pout({obj_a[1] (id_alfa):}); 
+    pout(obj_a[1$us]);
+
     obj_a[3$us] := 50.0d+0;
+    pout({obj_a[3] (saldo_beta):}); 
+    pout(obj_a[3$us]);
+
+    obj_a[0$us] := 1$us;
     obj_a[0$us] := 1$us; 
+    pout({obj_a[0] (codigo_sistema):});
+
+
     res_entero := obj_a.procesar_datos(aux);
+    pout({obj_a.procesar_datos (alfa):}); 
+    pout(res_entero);
+
     res_entero := obj_a.obtener_id_alfa(aux);
+    pout({obj_a.obtener_id_alfa:});
+    pout(res_entero);
+
     res_doble := obj_a.obtener_saldo_beta(aux);
+    pout({obj_a.obtener_saldo_beta:});
+    pout(res_doble);
+
     obj_a[0$us] := 5$us;
     res_entero := obj_a[1$us];
+    pout({Lectura de obj_a[1]:});
+    pout(res_entero);
+
+    pout({--- OBJETO B (extends beta, alfa) ---});
     obj_b[3$us] := 20$us;
+    pout({obj_b[3] (id_alfa):});
+    pout(obj_b[3$us]);
+
     obj_b[1$us] := 100.0d+0;
+    pout({obj_b[1] (saldo_beta):});
+    pout(obj_b[1$us]);
+
     obj_b[0$us] := 2$us;
+    pout({obj_b[0] (codigo_sistema):});
+    pout(obj_b[0$us]);
+
     res_entero := obj_b.procesar_datos(aux);
+    pout({obj_b.procesar_datos (beta):});
+    pout(res_entero);
+
+    pout({--- OBJETO C (sobrescribe metodo) ---});
     obj_c[0$us] := 3$us;
     res_entero := obj_c.procesar_datos(aux);
+    pout({obj_c.procesar_datos (redefinido):});
+    pout(res_entero);
+
+    pout({--- OBJETO D (triple herencia) ---});
     obj_d[1$us] := 30$us;   
     obj_d[3$us] := 150.0d+0;
     obj_d[4$us] := 9$us;
+
+    pout({obj_d[4] (prioridad gamma):});
+    pout(obj_d[4$us]);
+
     res_entero := obj_d.obtener_prioridad(aux);
+    pout({obj_d.obtener_prioridad:});
+    pout(res_entero);
+
     res_entero := obj_d.procesar_datos(aux);
+    pout({obj_d.procesar_datos (alfa):});
+    pout(res_entero);
+    
 end;
