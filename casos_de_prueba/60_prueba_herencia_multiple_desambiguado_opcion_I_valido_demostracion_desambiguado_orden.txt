@@ -93,10 +93,9 @@ begin
     pout({obj_a[3] (saldo_beta):}); 
     pout(obj_a[3$us]);
 
-    obj_a[0$us] := 1$us;
     obj_a[0$us] := 1$us; 
     pout({obj_a[0] (codigo_sistema):});
-
+    pout(obj_a[0$us]);
 
     res_entero := obj_a.procesar_datos(aux);
     pout({obj_a.procesar_datos (alfa):}); 
@@ -116,6 +115,7 @@ begin
     pout(res_entero);
 
     pout({--- OBJETO B (extends beta, alfa) ---});
+
     obj_b[3$us] := 20$us;
     pout({obj_b[3] (id_alfa):});
     pout(obj_b[3$us]);
@@ -133,12 +133,14 @@ begin
     pout(res_entero);
 
     pout({--- OBJETO C (sobrescribe metodo) ---});
+
     obj_c[0$us] := 3$us;
     res_entero := obj_c.procesar_datos(aux);
     pout({obj_c.procesar_datos (redefinido):});
     pout(res_entero);
 
     pout({--- OBJETO D (triple herencia) ---});
+    
     obj_d[1$us] := 30$us;   
     obj_d[3$us] := 150.0d+0;
     obj_d[4$us] := 9$us;
