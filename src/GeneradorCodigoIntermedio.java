@@ -97,8 +97,11 @@ public class GeneradorCodigoIntermedio {
 
     private RegistroTS obtenerTipoEnumDeVariable(RegistroTS regVar) {
         if (regVar == null || regVar.getTipoToken() == null) return null;
-        RegistroTS reg = tablaSimbolos.buscar(regVar.getTipoToken() + ":main");
-        if (reg == null) reg = tablaSimbolos.buscar(regVar.getTipoToken());
+        String tipo = regVar.getTipoToken();
+
+        RegistroTS reg = tablaSimbolos.buscar(tipo + ":" + regVar.getAmbito());
+        if (reg == null) reg = tablaSimbolos.buscar(tipo + ":main");
+        if (reg == null) reg = tablaSimbolos.buscar(tipo);
         return (reg != null && reg.esTipoEnum()) ? reg : null;
     }
 
