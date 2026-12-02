@@ -14,31 +14,31 @@ begin
     a := 1$us;
     b := 2$us; 
 
-    {Falta de corchete de cierre ']' en la lista de orden de evaluación} 
+    {{Falta de corchete de cierre ']' en la lista de orden de evaluación}} 
     res := f_prueba(a, b)[1$us, 2$us;
 
-    {Falta de corchete de cierre '[' en la lista de orden de evaluación} 
+    {{Falta de corchete de apertura '[' en la lista de orden de evaluación}} 
     res := f_prueba(a, b)1$us, 2$us];
 
-    {Constantes de orden de los corchetes sin '$us'}
+    {{Constantes de orden de los corchetes sin '$us'}}
     res := f_prueba(a, b)[1, 2];
 
-    {Menos Constantes de orden que parametros} 
+    {{Menos Constantes de orden que parametros, error semantico}} 
     res := f_prueba(a, b)[2$us];
 
-    {Mas constantes de orden que de parametros}
+    {{Mas constantes de orden que de parametros, error semantico}}
     res := f_prueba(a, b)[1$us, 2$us, 3$us];
 
-    {Corchetes vacíos sin indicar las constantes de orden} 
+    {{Corchetes vacíos sin indicar las constantes de orden}} 
     res := f_prueba(a, b) []; 
     
-    {Coma faltante en el orden de constantes dentro de los corchetes}
+    {{Coma faltante en el orden de constantes dentro de los corchetes}}
     res := f_prueba(a, b) [2$us 3$us]; 
     
-    {Falta de coma separadora en los parámetros reales antes de los corchetes}
+    {{Falta de coma separadora en los parámetros reales antes de los corchetes}}
     res := f_prueba(a b) [2$us, 3$us];
 
-    {Falta de ';' al final de la linea}
+    {{Falta de ';' al final de la linea y error semantico en capacidad de parametros}}
     res := f_prueba(a, b) [2$us, 3$us]
 
     res := a + b;

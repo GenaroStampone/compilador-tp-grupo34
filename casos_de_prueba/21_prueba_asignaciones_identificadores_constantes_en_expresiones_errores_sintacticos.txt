@@ -18,7 +18,7 @@ begin
     {{Uso del operador '=' para la asignación principal de la sentencia}}
     a = b + 2$us; 
     
-    {{Uso de ':=' dentro de los parámetros de una función}}
+    {{Uso de ':=' dentro de una expresión aritmética en lugar de '='}}
     pout({Prueba de error}); 
     x := y + (a := 2$us); 
 end;

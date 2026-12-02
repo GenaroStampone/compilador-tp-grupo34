@@ -1,5 +1,5 @@
 {{Caso de Prueba Nro27: Codigo sintacticamente correcto de enumeraciones.}}
-{{Comportamiento Esperado del Compilador: Errores sintacticos sobre enumeraciones mal formadas y valores de variables incorrectos.}}
+{{Comportamiento Esperado del Compilador: Errores sintacticos sobre enumeraciones mal formadas y valores de variables incorrectos (errores semanticos).}}
 
 programa_incorrecto;
 
@@ -26,11 +26,11 @@ valores val_1, val_2, val_3;
 begin 
     a := 1$us;
 
-    {{valor incorrecto de variable typedef}}
+    {{valor incorrecto de variable typedef, error semantico}}
     val_1 := 4$us;
     b := 2$us;
 
-    {{valor de otro tipo incorrecto en la variable de tipo typedef}}
+    {{valor de otro tipo incorrecto en la variable de tipo typedef, error semantico}}
     val_2 := 1.0;
 
     a := 3$us;
