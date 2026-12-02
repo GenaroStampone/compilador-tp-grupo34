@@ -393,7 +393,7 @@ sentencia_if
         registrarEstructura("Sentencia IF");
         $$ = new ParserVal(nodo);
       }
-    | IF '(' condicion ')' bloque_compuesto rama_else bloque_compuesto error
+    | IF '(' condicion ')' bloque_compuesto rama_else error
         {
             yyerrflag = 0;
             yyerror("Falta 'end_if;' al finalizar la sentencia IF-ELSE.");
