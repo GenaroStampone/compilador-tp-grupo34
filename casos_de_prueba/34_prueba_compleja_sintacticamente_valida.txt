@@ -4,7 +4,23 @@
 
 programa_correcto;
 
-typedef estado_proceso = [0$us, 1$us, 2$us, 5$us]; 
+typedef estado_proceso = [0$us, 1$us, 2$us, 5$us];
+
+class auditor_sistema 
+    begin 
+        ushortint nivel_auditoria; 
+    end; 
+
+ushortint function funcion_auxiliar(ushortint p1, doublef p2, ushortint p3) 
+    ushortint resultado_local; 
+    begin 
+        resultado_local := p1 + p3; 
+        if (p2 >= 1.0d+0) 
+            ret (resultado_local); 
+        else 
+            pout({Modo de ejecucion estandar sin retorno explícito}); 
+        end_if; 
+    end; 
 
 class procesador_base 
     begin 
@@ -24,22 +40,6 @@ class procesador_base
         end; 
         friend auditor_sistema; 
         friend funcion_auxiliar; 
-    end; 
-
-class auditor_sistema 
-    begin 
-        ushortint nivel_auditoria; 
-    end; 
-
-ushortint function funcion_auxiliar(ushortint p1, doublef p2, ushortint p3) 
-    ushortint resultado_local; 
-    begin 
-        resultado_local := p1 + p3; 
-        if (p2 >= 1.0d+0) 
-            ret (resultado_local); 
-        else 
-            pout({Modo de ejecucion estandar sin retorno explícito}); 
-        end_if; 
     end; 
 
 ushortint val_int1, val_int2, res_func; 

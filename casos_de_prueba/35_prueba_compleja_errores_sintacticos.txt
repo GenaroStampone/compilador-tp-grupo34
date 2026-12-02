@@ -10,6 +10,23 @@ typedef enum_erronea = [];
 
 typedef tipo_estado = [1$us, 2$us, 3$us]; 
 
+class auditor_seguridad 
+    begin 
+        ushortint nivel_clave; 
+    end;
+
+{{Declaración de función con error sintactico en lista de parámetros formales}}
+ushortint function funcion_revisora(ushortint p1, doublef p2) 
+    ushortint contador_local; 
+    begin 
+        contador_local := p1; 
+        if (p1 > 0$us) 
+            ret (contador_local); 
+        else 
+            pout({Sin retorno}); 
+        end_if; 
+    end; 
+
 {{Clase con error de puntuación en sentencia friend}}
 class clase_servidor 
     begin 
@@ -22,23 +39,6 @@ class clase_servidor
             begin 
                 ret (val + 1$us); 
             end; 
-    end; 
-    
-class auditor_seguridad 
-    begin 
-        ushortint nivel_clave; 
-    end; 
-
-{{Declaración de función con error sintactico en lista de parámetros formales}}
-ushortint function funcion_revisora(ushortint p1, doublef p2) 
-    ushortint contador_local; 
-    begin 
-        contador_local := p1; 
-        if (p1 > 0$us) 
-            ret (contador_local); 
-        else 
-            pout({Sin retorno}); 
-        end_if; 
     end; 
 
 ushortint v_int1, v_int2; 
@@ -72,6 +72,7 @@ begin
                 {{Falta delimitador 'end_if' para cerrar la cláusula de selección}} 
         end; 
     
+    v_int := 1$us;
     {{Falta de argumento en sentencia POUT}} 
     pout();
 end;
