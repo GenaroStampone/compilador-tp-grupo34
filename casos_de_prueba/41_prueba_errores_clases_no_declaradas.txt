@@ -26,7 +26,7 @@ class clase_futura
 ushortint function procesar_registro(clase_fantasma objeto_param, ushortint codigo) 
     ushortint resultado; 
     begin 
-        resultado := codigo + 1$us; 
+        resultado := codigo + 1$us;
         ret (resultado); 
     end;
 

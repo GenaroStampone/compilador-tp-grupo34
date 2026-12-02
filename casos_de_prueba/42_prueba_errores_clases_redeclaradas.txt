@@ -63,6 +63,8 @@ ushortint function funcion_demostracion(ushortint val)
         ret (clase_base_original); 
     end;
 
+ushortint var_global_existente;
+
 begin
     var_global_existente := 100$us;
 end;

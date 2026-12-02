@@ -47,47 +47,47 @@ begin
     v_doble1 := 5.0d+0;
 
     {{Invocación con [...] a una función global totalmente inexistente}}
-    res_int := funcion_fantasma(v_int1, v_doble1);
+    res_int := funcion_fantasma(v_int1, v_doble1)[2$us, 1$us];
 
-    {{Invocación con [...] a una función declarada posteriormente (visibilidad secuencial)}}
-    res_int := funcion_tardia(v_int1, v_int2);
+    {{Invocación con [...] a una función no declarada}}
+    res_int := funcion_tardia(v_int1, v_int2)[2$us, 1$us];
 
     {{Invocación con [...] a la función anidada 'sub_proceso_anidado' desde 'main'}}
-    res_int := sub_proceso_anidado(v_int1);
+    res_int := sub_proceso_anidado(v_int1)[1$us];
 
     {{Intentar usar sintaxis de invocación con [...] sobre una VARIABLE entera}}
-    res_int := v_int1(1$us, 2.0d+0);
+    res_int := v_int1(1$us, 2.0d+0)[1$us, 2$us];
 
     {{Intentar usar sintaxis de invocación con [...] sobre un identificador de CLASE}}
-    res_int := servicio_autenticacion(1$us, 2.0d+0);
+    res_int := servicio_autenticacion(1$us, 2.0d+0)[1$us, 2$us];
 
     {{Intentar usar sintaxis de invocación con [...] sobre un TYPEDEF (enumeración)}}
-    res_int := estado_enum(1$us, 2$us);
+    res_int := estado_enum(1$us, 2$us)[2$us, 1$us];
 
     {{Variable no declarada usada como argumento real en invocación con [...]}}
-    res_int := funcion_interna(var_inexistente, v_doble1);
+    res_int := funcion_interna(var_inexistente, v_doble1)[1$us, 2$us];
 
     {{Intentar usar el parámetro formal 'param_a' de 'funcion_interna' desde 'main'}}
-    res_int := funcion_hermana(param_a);
+    res_int := funcion_hermana(param_a)[1$us];
 
     {{Intentar usar la variable local 'var_local_a' de 'funcion_interna' desde 'main'}}
-    res_int := funcion_hermana(var_local_a);
+    res_int := funcion_hermana(var_local_a)[1$us];
 
     {{Argumento real que referencia a una variable declarada posteriormente}}
-    res_int := funcion_hermana(var_tardia);
+    res_int := funcion_hermana(var_tardia)[1$us];
 
     {{Acceso a atributo privado ('pin_secreto') dentro del argumento real permutado}}
-    res_int := funcion_interna(servicio_main[1$us], v_doble1);
+    res_int := funcion_interna(servicio_main[1$us], v_doble1)[1$us, 2$us];
 
     {{Invocación a método privado ('validar_credencial') con [...] desde ámbito no amigo ('main')}}
-    res_int := servicio_main.validar_credencial(v_int1, v_doble1);
+    res_int := servicio_main.validar_credencial(v_int1, v_doble1)[1$us, 2$us];
 
     {{Usar el nombre de una CLASE como argumento real en invocación con [...]}}
-    res_int := funcion_interna(servicio_autenticacion, v_doble1);
+    res_int := funcion_interna(servicio_autenticacion, v_doble1)[1$us, 2$us];
 
     {{Usar el nombre de un TYPEDEF como argumento real en invocación con [...]}}
-    res_int := funcion_interna(estado_enum, v_doble1);
+    res_int := funcion_interna(estado_enum, v_doble1)[1$us, 2$us];
 
     {{Usar el nombre de una FUNCIÓN sin invocar como argumento real en [...]}}
-    res_int := funcion_interna(funcion_hermana, v_doble1);
+    res_int := funcion_interna(funcion_hermana, v_doble1)[1$us, 2$us];
 end;

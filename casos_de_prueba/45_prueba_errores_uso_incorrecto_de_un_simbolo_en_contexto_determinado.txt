@@ -71,6 +71,6 @@ begin
     {{Asignar un valor a un método de clase en el lado izquierdo}}
     objeto_cliente.obtener_saldo_metodo(1$us) := 200.0d+0;
 
-    {{Usar un método de clase como operando sin invocarlo}}
+    {{Usar un metodo de una clase, caso valido}}
     variable_doble := objeto_cliente.obtener_saldo_metodo(1$us) + 10.0d+0;
 end;

@@ -34,9 +34,9 @@ ushortint function funcion_valida(ushortint entrada)
         ret (valor_comun); 
     end;
 
+{{calcular_total ya fue declarada, redeclaracion}}
 ushortint contador_global, valor_comun, calcular_total, procesar_datos;
 
 begin
-    {{Variable 'contador_global' redeclarada dentro del bloque ejecutable del mismo ámbito}}
     contador_global := 5$us;
 end;
