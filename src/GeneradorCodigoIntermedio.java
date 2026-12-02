@@ -355,6 +355,10 @@ public class GeneradorCodigoIntermedio {
             return null;
         }
         validarIndicePosicional(nodoIndice, nroLinea);
+        String tipoIndice = tipoBaseDe(obtenerTipoDato(nodoIndice));
+        if (tipoIndice == null || !tipoIndice.equalsIgnoreCase("USHORTINT")){
+            return null; // Evita castear valores flotantes o continuar con indices invalidos
+        }
         RegistroTS cteIndice = obtenerConstanteNumerica(nodoIndice);
         if (cteIndice != null) {
             int pos = (int) cteIndice.getValorNum();
@@ -362,8 +366,7 @@ public class GeneradorCodigoIntermedio {
             RegistroTS attr = tablaSimbolos.obtenerAtributoPosicional(tipoClase, pos);
             if (attr == null) {
                 registrarErrorSemantico(nroLinea, "La clase '" + tipoClase + "' no posee ningún atributo en el índice " + pos + ".");
-            } else if ("private".equalsIgnoreCase(attr.getVisibilidad())) {
-                // La comprobación de friend se realiza en gramatica.y, que conoce el ámbito emisor.
+                return null;
             }
             NodoArbol asig = verificarAsignacion(crearHojaAST(attr), nodoExpr, nroLinea);
             if (asig != null) {
@@ -371,7 +374,6 @@ public class GeneradorCodigoIntermedio {
             }
             return asig;
         }
-
         List<RegistroTS> attrs = tablaSimbolos.obtenerTodosLosAtributosHeredados(tipoClase);
         if (attrs.isEmpty()) {
             registrarErrorSemantico(nroLinea, "La clase '" + tipoClase + "' no posee atributos para el acceso posicional.");
@@ -407,8 +409,9 @@ public class GeneradorCodigoIntermedio {
             return;
         }
         String tipo = tipoBaseDe(obtenerTipoDato(nodoIndice));
-        if (!tipo.equalsIgnoreCase("USHORTINT")) {
+        if (!tipo.equalsIgnoreCase("USHORTINT") || tipo == null) {
             registrarErrorSemantico(nroLinea, "El índice del acceso posicional debe ser de tipo entero (USHORTINT).");
+            return;
         }
     }
 
@@ -439,10 +442,29 @@ public class GeneradorCodigoIntermedio {
         int cantidad = Math.min(reales.size(), formales.size());
         for (int i = 0; i < cantidad; i++) {
             String tipoFormal = formales.get(i).getTipo();
+            NodoArbol nodoReal = reales.get(i);
             String tipoReal = obtenerTipoDato(reales.get(i));
             String baseFormal = tipoBaseDe(tipoFormal);
             String baseReal = tipoBaseDe(tipoReal);
-            if (baseFormal.equalsIgnoreCase("DOUBLEF") && baseReal.equalsIgnoreCase("USHORTINT")) {
+            RegistroTS regTypedefFormal = tablaSimbolos.buscar(tipoFormal);
+            if (regTypedefFormal != null && "TYPEDEF".equalsIgnoreCase(regTypedefFormal.getUso())) { 
+                RegistroTS cteReal = obtenerConstanteNumerica(nodoReal); 
+                if (cteReal != null) { 
+                    List<Double> valoresPermitidos = regTypedefFormal.getValoresEnum();
+                if (valoresPermitidos == null || !valoresPermitidos.contains(cteReal.getValorNum())) {
+                    registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
+                            + regFunc.getNombreSimple() + "' espera un valor de la enumeración '"
+                            + tipoFormal + "', pero se recibió la constante '" + cteReal.getLexema() + "'.");
+                }
+            } else {
+                if (!tipoFormal.equalsIgnoreCase(tipoReal)) {
+                    registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
+                            + regFunc.getNombreSimple() + "' espera un argumento de tipo '" + tipoFormal
+                            + "' y se recibió '" + tipoReal + "'.");
+                }
+            }
+        }
+            else if (baseFormal.equalsIgnoreCase("DOUBLEF") && baseReal.equalsIgnoreCase("USHORTINT")) {
                 NodoArbol conv = crearNodoAST("ItoD", reales.get(i), null);
                 conv.setTipoToken("DOUBLEF");
                 reales.set(i, conv);
