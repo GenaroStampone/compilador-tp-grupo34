@@ -14,16 +14,6 @@ ushortint function validar_clave (ushortint codigo)
 
 doublef saldo_actual;
 
-class cuenta_usuario 
-    begin 
-        private ushortint pin_seguridad;
-        PRIVATE doublef obtener_interes (doublef tasa) 
-            begin 
-                ret (saldo_actual * tasa); 
-            end; 
-        friend gestor_auditoria; 
-        friend validar_clave;
-    end;
 
 class gestor_auditoria 
     begin 
@@ -33,6 +23,17 @@ class gestor_auditoria
                 n := nivel_acceso;
                 ret(n);
             end;
+    end;
+
+class cuenta_usuario 
+    begin 
+        private ushortint pin_seguridad;
+        PRIVATE doublef obtener_interes (doublef tasa) 
+            begin 
+                ret (saldo_actual * tasa); 
+            end; 
+        friend gestor_auditoria; 
+        friend validar_clave;
     end;
 
 cuenta_usuario cuenta1;
