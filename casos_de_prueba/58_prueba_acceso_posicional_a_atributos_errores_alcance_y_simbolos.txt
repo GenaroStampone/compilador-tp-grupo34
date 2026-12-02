@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro58: Codigo complejo semanticamente incorrecto de acceso posicional a atributos}}
+{{Caso de Prueba Nro58: Codigo complejo semanticamente y sintacticamente incorrecto sobre acceso posicional a atributos}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en visibilidad y alcance del objeto receptor, conflicto de roles en el receptor,
     visibilidad y roles dentro de la expresion de indice, visibilidad encapsulada por atributos privados y uso incorrecto del resultado poosicional}}
 
@@ -38,7 +38,7 @@ begin
     {{Acceso posicional sobre la variable de objeto 'objeto_local_func' (local de 'funcion_interna') desde 'main'}}
     val_doble := objeto_local_func[0$us];
 
-    {{Acceso posicional sobre un objeto declarado posteriormente (visibilidad secuencial)}}
+    {{Acceso posicional sobre un objeto no declarado (visibilidad secuencial)}}
     val_doble := objeto_tardio[0$us];
 
     {{Acceso posicional sobre una variable de tipo básico ('ushortint')}}
@@ -80,6 +80,3 @@ begin
     {{Intentar invocar un acceso posicional como si fuera un método}}
     val_doble := cuenta_main[0$us](10$us);
 end;
-
-{{Declaración tardía de un objeto para evaluar visibilidad secuencial}}
-cuenta_base objeto_tardio;

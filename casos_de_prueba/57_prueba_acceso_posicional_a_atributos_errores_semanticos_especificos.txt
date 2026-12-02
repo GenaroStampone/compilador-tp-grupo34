@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro57: Codigo complejo semanticamente incorrecto de acceso posicional a atributos}}
+{{Caso de Prueba Nro57: Codigo complejo semanticamente y sintacticamente incorrecto de acceso posicional a atributos}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en chequeo del receptor, limites posicionales, tipo del indice, encapsulamiento y privacidad y compatibilidad de tipos}}
 
 programa_incorrecto;

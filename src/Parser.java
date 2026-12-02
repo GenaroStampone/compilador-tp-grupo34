@@ -757,10 +757,22 @@ private void registrarAmigo(String nombreAmigo) {
         errorSemantico("La declaración 'friend' solo es válida dentro de una clase.");
         return;
     }
+    RegistroTS regAmigo = ts.buscar(nombreAmigo);
+    if (regAmigo == null || regAmigo.getUso() == null || (!regAmigo.getUso().equalsIgnoreCase("CLASE") && !regAmigo.getUso().equalsIgnoreCase("FUNCION"))) { 
+      errorSemantico("La entidad '" + nombreAmigo 
+        + "' declarada como friend no existe o no ha sido declarada previamente como clase o función."); 
+      return; // Detiene la ejecución para no agregar el amigo inválido 
+    }
     pilaClases.peek().agregarAmigo(nombreAmigo);
 }
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
+    if (indice != null) { 
+      String tipo = gen.tipoBaseDe(gen.obtenerTipoDato(indice)); 
+      if (tipo != null && !tipo.equalsIgnoreCase("USHORTINT")) { 
+        return true; 
+      } 
+    }
     RegistroTS cte = obtenerConstante(indice);
     if (cte == null) return true; // el chequeo exacto de índice variable se hace al ejecutar
     int pos = (int) cte.getValorNum();
@@ -859,7 +871,7 @@ private void validarConstanteDoublef(ParserVal v) {
         errorSemantico("Constante doublef mal formada: " + reg.getLexema());
     }
 }
-//#line 791 "Parser.java"
+//#line 803 "Parser.java"
 //###############################################################
 // method: yylexdebug : check lexer state
 //###############################################################
@@ -1685,7 +1697,7 @@ case 93:
         yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj));
       }
 break;
-//#line 1612 "Parser.java"
+//#line 1624 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro54: Codigo complejo semanticamente incorrecto de }}
+{{Caso de Prueba Nro54: Codigo complejo semantica y sintacticamente incorrecto de enumeraciones}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en infracciones de alcance y visibilidad, infracciones del rol de simbolo, 
     conflicto de roles al asignar a variables enumeradas e infracciones de encapsulamiento y privacidad}}
 

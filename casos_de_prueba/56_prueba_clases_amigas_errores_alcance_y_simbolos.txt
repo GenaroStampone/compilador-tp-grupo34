@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro56: Codigo complejo semanticamente incorrecto de clases amigas}}
+{{Caso de Prueba Nro56: Codigo complejo semantica y sintacticamente incorrecto de clases amigas}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en conflicto de roles en la clausula 'friend', no transitividad de la amistad, 
     infraccion de alcance en funciones anidadas, conflicto de roles al invocar o asignar miembros privados y acceso a miembros privados de objetos no declarados}}
 
@@ -57,7 +57,7 @@ begin
         end_if;
     end;
     friend clase_beta;
-    friend funcion_amiga_padre;
+    friend func_amiga_padre_real;
 
 
     {{Intentar declarar como friend a una VARIABLE (Uso='nombre_variable')}}
@@ -84,14 +84,14 @@ end;
 ushortint function func_amiga_padre_real(servidor_central s, ushortint p)
 ushortint local_p;
 
-    ushortint function sub_funcion_anidada(ushortint k)
-    begin
-        {{La función anidada 'sub_funcion_anidada' NO hereda la amistad otorgada a 'funcion_amiga_padre_real'.}}
-        ret (s[1$us] + k);
-    end;
+ushortint function sub_funcion_anidada(ushortint k)
+begin
+    {{La función anidada 'sub_funcion_anidada' hereda la amistad otorgada a 'func_amiga_padre_real'(funcion padre) de 'servidor_central'.}}
+    ret (s[1$us] + k);
+end;
 
 begin
-    {{'funcion_amiga_padre_real' es friend, caso valido}}
+    {{'func_amiga_padre_real' es friend, caso valido}}
     local_p := s[1$us];
     ret (local_p);
 end;
@@ -132,7 +132,7 @@ ushortint res_m;
 begin
     s_main[0$us] := 50.0d+0;
 
-    {{Intentar acceder al parámetro 'p' de 'funcion_amiga_padre_real' fuera de su ámbito}}
+    {{Intentar acceder al parámetro 'p' de 'func_amiga_padre_real' fuera de su ámbito}}
     res_m := s_main[1$us] + p;
 
     {{Intentar acceder a la variable local 'local_p' fuera de su ámbito}}
