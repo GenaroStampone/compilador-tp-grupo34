@@ -47,6 +47,12 @@ begin
     extends clase_declarada_desps;
 end;
 
+{{Declaración tardía usada para probar visibilidad secuencial}}
+class clase_declarada_desps
+begin
+    ushortint id_tardio;
+end;
+
 {{Intentar heredar de una VARIABLE (Uso='nombre_variable')}}
 class error_hereda_variable
 begin
@@ -81,7 +87,6 @@ begin
     extends clase_ciclo_hija;
 end;
 
-{{Ciclo de herencia circular (A extends B y B extends A)}}
 class clase_ciclo_hija
 begin
     ushortint val;
@@ -109,7 +114,7 @@ begin
     obj_derivado[4$us] := 5$us;
     val_doble := 10.0d+0;
 
-    {{Acceder a un atributo que no existe en la clase propia ni en las clases heredadas}}
+    {{Acceder a un atributo que no existe en la clase propia ni en las clases heredadas - FUERA DE RANGO}}
     res_entero := obj_derivado[5$us];
 
     {{Invocación a un método que no existe en la clase propia ni en las clases heredadas}}
