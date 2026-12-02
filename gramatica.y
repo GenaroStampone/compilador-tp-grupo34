@@ -846,14 +846,20 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         errorSemantico("La función o método '" + nombre + "' ya fue declarado en el ámbito actual.");
     }
 
-    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetorno, uso, null);
+    RegistroTS regTipoRet = resolverTipoDeclaracion(tipoRetorno);
+    String tipoRetResuelto = tipoCanonico(tipoRetorno);
+    if (regTipoRet != null) {
+      tipoRetResuelto = regTipoRet.getNombreSimple(); 
+    }
+
+    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetResuelto, uso, null);
     regFunc.setNroLinea(regID.getNroLinea());
     regFunc.setVisibilidad(visibilidad);
     for (ParametroFormal p : parametros) {
         regFunc.agregarParametroFormal(p);
     }
 
-    pilaTiposRetorno.push(tipoRetorno);
+    pilaTiposRetorno.push(tipoRetResuelto);
     controlAmbitos.abrirAmbito(nombre);
 
     for (ParametroFormal p : parametros) {
@@ -861,12 +867,18 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         if (ts.buscar(claveParam) != null) {
             errorSemantico("Parámetro redeclarado '" + p.getNombre() + "'.");
         } else {
-            RegistroTS regParam = ts.registrarVariable(claveParam, tipoCanonico(p.getTipo()), "parametro");
+            RegistroTS regTipoParam = resolverTipoDeclaracion(p.getTipo());
+            String tipoParamResuelto = tipoCanonico(p.getTipo());
+            if (regTipoParam != null) {
+              tipoParamResuelto = regTipoParam.getNombreSimple(); 
+            }
+            
+            RegistroTS regParam = ts.registrarVariable(claveParam, tipoParamResuelto, "parametro");
             regParam.setNroLinea(regID.getNroLinea());
         }
     }
 
-    return new InfoFuncion(regFunc, tipoRetorno, nombre, ambitoPadre);
+    return new InfoFuncion(regFunc, tipoRetResuelto, nombre, ambitoPadre);
 }
 
 private NodoArbol cerrarFuncion(InfoFuncion info, NodoArbol decls, NodoArbol cuerpo) {
