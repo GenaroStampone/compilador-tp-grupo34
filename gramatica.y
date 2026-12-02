@@ -208,7 +208,7 @@ lista_parametros_formales
 /* Métodos y funciones comparten la misma apertura de ámbito; la diferencia es
    el uso ("metodo" dentro de una clase, "nombre_funcion" fuera de ella). */
 declaracion_clase
-    : encabezado_clase herencia_opcional cuerpo_clase
+    : encabezado_clase cuerpo_clase
       {
         RegistroTS regClase = (RegistroTS) $1.obj;
         controlAmbitos.cerrarAmbito();
@@ -240,13 +240,6 @@ encabezado_clase
         pilaAmbitosClase.push(controlAmbitos.getAmbitoActual());
         $$ = new ParserVal(regClase);
       }
-    ;
-
-herencia_opcional
-    : EXTENDS lista_variables ';'
-      { procesarHerencia((List<RegistroTS>) $2.obj); }
-    | /* vacío */
-      { }
     ;
 
 cuerpo_clase
@@ -903,7 +896,9 @@ private void procesarHerencia(List<RegistroTS> padres) {
         } else if (claveActual.equals(nombrePadre)
                 || ts.esHerenciaCircular(regPadre.getLexema(), clase.getLexema())) {
             errorSemantico("Herencia circular detectada con la clase '" + nombrePadre + "'.");
-        } else if (!clase.getClasesHeredadas().contains(nombrePadre)) {
+        } else if (clase.getClasesHeredadas().contains(nombrePadre)) {
+            errorSemantico("La clase base '" + nombrePadre + "' está duplicada en la cláusula extends.");
+        } else {
             clase.agregarClaseHeredada(nombrePadre);
         }
     }

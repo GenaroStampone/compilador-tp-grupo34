@@ -64,13 +64,14 @@ begin
     extends error_auto_herencia;
 end;
 
+{{Intentar heredar de una clase declarada posteriormente (visibilidad secuencial)}}
 class clase_ciclo_padre
 begin
     ushortint val;
     extends clase_ciclo_hija;
 end;
 
-{{Ciclo de herencia indirecto / circularidad}}
+{{Intento de herencia sobre clase previa (válido ya que el ciclo indirecto no se formó por el fallo de visibilidad secuencial anterior)}}
 class clase_ciclo_hija
 begin
     ushortint val;

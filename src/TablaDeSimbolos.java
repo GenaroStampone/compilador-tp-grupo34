@@ -217,18 +217,28 @@ public class TablaDeSimbolos {
         if (clavePadre == null || claveActual == null) { 
             return false; 
         } 
-        // Caso 1: Herencia directa (ej. CLASS A EXTENDS A) 
-        if (clavePadre.equals(claveActual)) { 
-            return true; 
+
+        // Buscar en la TS asegurando encontrar la clase aunque clavePadre/claveActual no tengan ":main"
+        RegistroTS regPadre = buscar(clavePadre.contains(":") ? clavePadre : clavePadre + ":main");
+        if (regPadre == null) regPadre = buscar(clavePadre);
+
+        RegistroTS regActual = buscar(claveActual.contains(":") ? claveActual : claveActual + ":main");
+        if (regActual == null) regActual = buscar(claveActual);
+
+        if (regPadre == null || regActual == null) {
+            return false;
+        }
+
+        // Caso 1: Herencia directa o ciclo detectado (compara los lexemas resueltos de la TS, ej. CLASS A EXTENDS A) 
+        if (regPadre.getLexema().equalsIgnoreCase(regActual.getLexema())) {
+            return true;
         } 
-        // Caso 2: Herencia indirecta (ej. CLASS B EXTENDS A, y luego CLASS A EXTENDS B) 
-        RegistroTS regPadre = buscar(clavePadre); 
-        if (regPadre != null) { 
-            for (String claveAncestral : regPadre.getClasesHeredadas()) { 
-                if (esHerenciaCircular(claveAncestral, claveActual)) { 
-                    return true; // Se encontró un ciclo en la jerarquía 
-                } 
-            } 
+
+        // Caso 2: Herencia indirecta sobre las clases heredadas del padre (ej. CLASS B EXTENDS A, y luego CLASS A EXTENDS B) 
+        for (String claveAncestral : regPadre.getClasesHeredadas()) {
+            if (esHerenciaCircular(claveAncestral, regActual.getLexema())) {
+                return true; // Se encontró un ciclo en la jerarquía
+            }
         } 
         return false; 
     }
