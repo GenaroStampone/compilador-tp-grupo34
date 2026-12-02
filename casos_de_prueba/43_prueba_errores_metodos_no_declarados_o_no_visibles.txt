@@ -8,16 +8,6 @@ begin
     doublef saldo_publico;
     private ushortint pin_privado;
 
-    {{Metodo publico valido}}
-    doublef obtener_saldo(ushortint codigo)
-    begin
-        if (validar_pin_interno(codigo) == 1$us)
-            ret (saldo_publico);
-        else
-            ret (0.0);
-        end_if;
-    end;
-
     {{Metodo privado valido}}
     private ushortint validar_pin_interno(ushortint intento)
     begin
@@ -28,6 +18,17 @@ begin
         end_if;
     end;
 
+    {{Metodo publico valido}}
+    doublef obtener_saldo(ushortint codigo)
+    begin
+        if (validar_pin_interno(codigo) == 1$us)
+            ret (saldo_publico);
+        else
+            ret (0.0);
+        end_if;
+    end;
+
+    {{Error de alcance en funciones y clases declaradas posteriormente}}
     friend gestor_autorizado;
     friend funcion_auditora;
 end;

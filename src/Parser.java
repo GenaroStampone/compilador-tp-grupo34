@@ -600,8 +600,8 @@ private NodoArbol crearRetorno(NodoArbol expr, String tipoFuncion) {
         return ret;
     }
     String tExpr = gen.obtenerTipoDato(expr);
-    String baseEsperada = gen.tipoBaseDe(tipoFuncion);
-    String baseExpr = gen.tipoBaseDe(tExpr);
+    String baseEsperada = gen.tipoBaseDe(tipoFuncion, controlAmbitos.getAmbitoActual());
+    String baseExpr = gen.tipoBaseDe(tExpr, (expr != null && expr.getRegTS() != null) ? expr.getRegTS().getAmbito() : controlAmbitos.getAmbitoActual());
     if (baseEsperada.equals("DOUBLEF") && baseExpr.equals("USHORTINT")) {
         NodoArbol conv = gen.crearNodoAST("ItoD", expr, null);
         conv.setTipoToken("DOUBLEF");
@@ -783,7 +783,8 @@ private void registrarAmigo(String nombreAmigo) {
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
     if (indice != null) { 
-      String tipo = gen.tipoBaseDe(gen.obtenerTipoDato(indice)); 
+      String ambitoIndice = (indice.getRegTS() != null) ? indice.getRegTS().getAmbito() : controlAmbitos.getAmbitoActual();
+      String tipo = gen.tipoBaseDe(gen.obtenerTipoDato(indice), ambitoIndice); 
       if (tipo != null && !tipo.equalsIgnoreCase("USHORTINT")) { 
         return true; 
       } 
@@ -886,7 +887,7 @@ private void validarConstanteDoublef(ParserVal v) {
         errorSemantico("Constante doublef mal formada: " + reg.getLexema());
     }
 }
-//#line 818 "Parser.java"
+//#line 819 "Parser.java"
 //###############################################################
 // method: yylexdebug : check lexer state
 //###############################################################
@@ -1374,7 +1375,7 @@ case 53:
         if (regObjeto == null) {
           errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es visible.");
           yyval = new ParserVal((Object) null);
-        } else if (!gen.esTipoObjeto(regObjeto.getTipoToken())) {
+        } else if (!gen.esTipoObjeto(regObjeto.getTipoToken(), regObjeto.getAmbito())) {
           errorSemantico("El identificador '" + nombreObjeto + "' no es un objeto con acceso posicional.");
           yyval = new ParserVal((Object) null);
         } else {
@@ -1569,7 +1570,7 @@ case 77:
           String nombreObjeto = ((RegistroTS) val_peek(6).obj).getLexema();
           String nombreMetodo = ((RegistroTS) val_peek(4).obj).getLexema();
           RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
-          if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
+          if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken(), regObjeto.getAmbito())) {
             errorSemantico("El objeto '" + nombreObjeto + "' no está declarado o no es de un tipo con métodos.");
             yyval = new ParserVal((Object) null);
           } else {
@@ -1601,7 +1602,7 @@ case 78:
 {
         String nombreObjeto = ((RegistroTS) val_peek(3).obj).getLexema();
         RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
-        if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken())) {
+        if (regObjeto == null || !gen.esTipoObjeto(regObjeto.getTipoToken(), regObjeto.getAmbito())) {
           errorSemantico("El objeto '" + nombreObjeto + "' no admite acceso posicional.");
           yyval = new ParserVal((Object) null);
         } else {
@@ -1704,7 +1705,7 @@ case 91:
         yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj));
       }
 break;
-//#line 1631 "Parser.java"
+//#line 1632 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

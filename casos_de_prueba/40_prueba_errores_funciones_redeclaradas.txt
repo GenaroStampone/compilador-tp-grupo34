@@ -51,7 +51,7 @@ ushortint function funcion_conflicto(ushortint mi_parametro)
             ret (b); 
         end; 
     begin 
-        ret (mi_parametro); 
+        ret (mi_parametro(1$us)); 
     end;
 
 typedef mi_enum = [1$us, 2$us]; 

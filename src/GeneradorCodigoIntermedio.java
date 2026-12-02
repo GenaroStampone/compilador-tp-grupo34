@@ -69,10 +69,10 @@ public class GeneradorCodigoIntermedio {
         return tablaSimbolos.buscarTipoVisible(nombreTipo, candidatos);
     }
 
-    public boolean esTipoNumerico(String tipo) {
+    public boolean esTipoNumerico(String tipo, String ambito) {
         if (tipo == null) return false;
-        String t = tipo.toUpperCase();
-        if (t.equals("USHORTINT") || t.equals("DOUBLEF")) {
+        String base = tipoBaseDe(tipo, ambito);
+        if (base.equals("USHORTINT") || base.equals("DOUBLEF")) {
             return true;
         }
         RegistroTS reg = tablaSimbolos.buscar(tipo + ":main");
@@ -82,16 +82,19 @@ public class GeneradorCodigoIntermedio {
         return reg != null && reg.esTipoEnum();
     }
 
-    public String tipoBaseDe(String tipo) {
+    public String tipoBaseDe(String tipo, String ambito) {
         if (tipo == null) return "DESCONOCIDO";
         if (tipo.equalsIgnoreCase("USHORTINT") || tipo.equalsIgnoreCase("DOUBLEF")) {
             return tipo.toUpperCase();
         }
-        RegistroTS reg = tablaSimbolos.buscar(tipo + ":main");
+        RegistroTS reg = (ambito != null) ? tablaSimbolos.buscar(tipo + ":" + ambito) : null;
+        if (reg == null) reg = tablaSimbolos.buscar(tipo + ":main");
         if (reg == null) reg = tablaSimbolos.buscar(tipo);
+
         if (reg != null && reg.esTipoEnum()) {
             return reg.getTipoBaseEnum();
         }
+
         return tipo;
     }
 
@@ -99,7 +102,7 @@ public class GeneradorCodigoIntermedio {
         if (regVar == null || regVar.getTipoToken() == null) return null;
         String tipo = regVar.getTipoToken();
 
-        RegistroTS reg = tablaSimbolos.buscar(tipo + ":" + regVar.getAmbito());
+        RegistroTS reg = (regVar.getAmbito() != null) ? tablaSimbolos.buscar(tipo + ":" + regVar.getAmbito()) : null;
         if (reg == null) reg = tablaSimbolos.buscar(tipo + ":main");
         if (reg == null) reg = tablaSimbolos.buscar(tipo);
         return (reg != null && reg.esTipoEnum()) ? reg : null;
@@ -177,10 +180,14 @@ public class GeneradorCodigoIntermedio {
 
         String t1 = obtenerTipoDato(izq);
         String t2 = obtenerTipoDato(der);
-        String b1 = tipoBaseDe(t1);
-        String b2 = tipoBaseDe(t2);
 
-        if (!esTipoNumerico(t1) || !esTipoNumerico(t2)) {
+        String ambitoIzq = (izq.getRegTS() != null) ? izq.getRegTS().getAmbito() : null;
+        String ambitoDer = (der.getRegTS() != null) ? der.getRegTS().getAmbito() : null;
+
+        String b1 = tipoBaseDe(t1, ambitoIzq);
+        String b2 = tipoBaseDe(t2, ambitoDer);
+
+        if (!esTipoNumerico(t1, ambitoIzq) || !esTipoNumerico(t2, ambitoDer)) {
             registrarErrorSemantico(nroLinea, "El operador '" + operador + "' requiere operandos numéricos, se recibieron '" + t1 + "' y '" + t2 + "'.");
             NodoArbol error = crearNodoAST(operador, izq, der);
             error.setTipoToken("ERROR");
@@ -221,10 +228,13 @@ public class GeneradorCodigoIntermedio {
         String tDer = obtenerTipoDato(der);
         RegistroTS regIzq = izq.getRegTS();
 
+        String ambitoIzq = (regIzq != null) ? regIzq.getAmbito() : null;
+        String ambitoDer = (der.getRegTS() != null) ? der.getRegTS().getAmbito() : null;
+
         RegistroTS enumTipo = obtenerTipoEnumDeVariable(regIzq);
         if (enumTipo != null) {
             String baseEnum = enumTipo.getTipoBaseEnum();
-            String baseDer = tipoBaseDe(tDer);
+            String baseDer = tipoBaseDe(tDer, ambitoDer);
             if (!baseDer.equalsIgnoreCase(baseEnum)) {
                 registrarErrorSemantico(nroLinea, "La enumeración '" + enumTipo.getNombreSimple()
                         + "' es de tipo base " + baseEnum + " y no admite un valor " + tDer + ".");
@@ -269,7 +279,7 @@ public class GeneradorCodigoIntermedio {
 
         if (tIzq.equalsIgnoreCase("USHORTINT") && tDer.equalsIgnoreCase("DOUBLEF")) {
             registrarErrorSemantico(nroLinea, "No se puede asignar 'doublef' a 'ushortint' sin conversión explícita.");
-        } else if (esTipoObjeto(tIzq) || esTipoObjeto(tDer)) {
+        } else if (esTipoObjeto(tIzq, ambitoIzq) || esTipoObjeto(tDer, ambitoDer)) {
             registrarErrorSemantico(nroLinea, "Asignación incompatible entre objetos de tipo '" + tIzq + "' y '" + tDer + "'.");
         } else {
             registrarErrorSemantico(nroLinea, "Tipos incompatibles en asignación: '" + tIzq + "' y '" + tDer + "'.");
@@ -280,9 +290,10 @@ public class GeneradorCodigoIntermedio {
         return asig;
     }
 
-    public boolean esTipoObjeto(String tipo) {
+    public boolean esTipoObjeto(String tipo, String ambito) {
         if (tipo == null) return false;
-        RegistroTS reg = tablaSimbolos.buscar(tipo + ":main");
+        RegistroTS reg = (ambito != null) ? tablaSimbolos.buscar(tipo + ":" + ambito) : null;
+        if (reg == null) reg = tablaSimbolos.buscar(tipo + ":main");
         if (reg == null) reg = tablaSimbolos.buscar(tipo);
         return reg != null && "nombre_clase".equalsIgnoreCase(reg.getUso());
     }
@@ -308,7 +319,7 @@ public class GeneradorCodigoIntermedio {
             return null;
         }
         String tipoClase = regObjeto.getTipoToken();
-        if (!esTipoObjeto(tipoClase)) {
+        if (!esTipoObjeto(tipoClase, regObjeto.getAmbito())) {
             registrarErrorSemantico(nroLinea, "La variable '" + regObjeto.getNombreSimple() + "' (tipo '" + tipoClase + "') no es una instancia de una clase válida.");
             return null;
         }
@@ -353,12 +364,15 @@ public class GeneradorCodigoIntermedio {
             return null;
         }
         String tipoClase = regObjeto.getTipoToken();
-        if (!esTipoObjeto(tipoClase)) {
+        if (!esTipoObjeto(tipoClase, regObjeto.getAmbito())) {
             registrarErrorSemantico(nroLinea, "La variable '" + regObjeto.getNombreSimple() + "' (tipo '" + tipoClase + "') no es una instancia de una clase válida.");
             return null;
         }
+
+        String ambitoIndice = (nodoIndice.getRegTS() != null) ? nodoIndice.getRegTS().getAmbito() : null;
+
         validarIndicePosicional(nodoIndice, nroLinea);
-        String tipoIndice = tipoBaseDe(obtenerTipoDato(nodoIndice));
+        String tipoIndice = tipoBaseDe(obtenerTipoDato(nodoIndice), ambitoIndice);
         if (tipoIndice == null || !tipoIndice.equalsIgnoreCase("USHORTINT")){
             return null; // Evita castear valores flotantes o continuar con indices invalidos
         }
@@ -397,9 +411,9 @@ public class GeneradorCodigoIntermedio {
         if (attrs == null || attrs.isEmpty()) {
             return true;
         }
-        String base = tipoBaseDe(attrs.get(0).getTipoToken());
+        String base = tipoBaseDe(attrs.get(0).getTipoToken(), attrs.get(0).getAmbito());
         for (RegistroTS attr : attrs) {
-            if (!base.equalsIgnoreCase(tipoBaseDe(attr.getTipoToken()))) {
+            if (!base.equalsIgnoreCase(tipoBaseDe(attr.getTipoToken(), attr.getAmbito()))) {
                 return false;
             }
         }
@@ -411,7 +425,8 @@ public class GeneradorCodigoIntermedio {
             registrarErrorSemantico(nroLinea, "Falta el índice del acceso posicional.");
             return;
         }
-        String tipo = tipoBaseDe(obtenerTipoDato(nodoIndice));
+        String ambitoIndice = (nodoIndice.getRegTS() != null) ? nodoIndice.getRegTS().getAmbito() : null;
+        String tipo = tipoBaseDe(obtenerTipoDato(nodoIndice), ambitoIndice);
         if (!tipo.equalsIgnoreCase("USHORTINT") || tipo == null) {
             registrarErrorSemantico(nroLinea, "El índice del acceso posicional debe ser de tipo entero (USHORTINT).");
             return;
@@ -442,12 +457,14 @@ public class GeneradorCodigoIntermedio {
                     + ", recibidos " + reales.size() + ".");
         }
         int cantidad = Math.min(reales.size(), formales.size());
+        String ambitoFormal = regFunc.getAmbito();
         for (int i = 0; i < cantidad; i++) {
             String tipoFormal = formales.get(i).getTipo();
             NodoArbol nodoReal = reales.get(i);
             String tipoReal = obtenerTipoDato(nodoReal);
-            String baseFormal = tipoBaseDe(tipoFormal);
-            String baseReal = tipoBaseDe(tipoReal);
+            String ambitoReal = (nodoReal.getRegTS() != null) ? nodoReal.getRegTS().getAmbito() : null;
+            String baseFormal = tipoBaseDe(tipoFormal, ambitoFormal);
+            String baseReal = tipoBaseDe(tipoReal, ambitoReal);
             RegistroTS regTypedefFormal = buscarTypedef(tipoFormal, regFunc);
             RegistroTS regTypedefReal = buscarTypedef(tipoReal, regFunc);
 
@@ -480,7 +497,7 @@ public class GeneradorCodigoIntermedio {
                         reales.set(i, conv);
                     }
                 } else {
-                    // --- ACA IBA EL BLOQUE ---
+                    
                     boolean mismoTypedef = (regTypedefReal != null)
                             && regTypedefFormal.getLexema().equalsIgnoreCase(regTypedefReal.getLexema());
 
@@ -497,7 +514,7 @@ public class GeneradorCodigoIntermedio {
                         reales.set(i, conv);
                     }
                 }
-            } else if (esTipoObjeto(tipoFormal) || esTipoObjeto(tipoReal)) {
+            } else if (esTipoObjeto(tipoFormal, ambitoFormal) || esTipoObjeto(tipoReal, ambitoReal)) {
                 if (!tipoFormal.equalsIgnoreCase(tipoReal)) {
                     registrarErrorSemantico(nroLinea, "El parámetro " + (i + 1) + " de '"
                             + regFunc.getNombreSimple() + "' espera '" + tipoFormal
@@ -554,31 +571,16 @@ public class GeneradorCodigoIntermedio {
 private RegistroTS buscarTypedef(String nombreTipo, RegistroTS regFunc) {
     if (nombreTipo == null) return null;
 
-    // 1. Por si nombreTipo ya viene mangled con ámbito (ej. "miEnum:main:ClaseA")
-    RegistroTS reg = tablaSimbolos.buscar(nombreTipo);
-    if (esTypedefValido(reg)) return reg;
-
-    // 2. Buscar usando tu buscarTipoVisible desde el ámbito actual
-    // (Cambiá null por el método que arma los candidatos donde ya llamás a buscarTipoVisible)
-    List<String> candidatosActuales = null; // ej: generarCandidatos(nombreTipo);
-    reg = tablaSimbolos.buscarTipoVisible(nombreTipo, candidatosActuales);
-    if (esTypedefValido(reg)) return reg;
-
-    // 3. Fallback: armar candidatos a partir del ámbito donde se declaró la función/método
-    if (regFunc != null && regFunc.getLexema() != null) {
-        int primerDosPuntos = regFunc.getLexema().indexOf(':');
-        if (primerDosPuntos >= 0) {
-            List<String> candidatosFunc = new ArrayList<>();
-            String ambito = regFunc.getLexema().substring(primerDosPuntos);
-            while (ambito != null && !ambito.isEmpty()) {
-                candidatosFunc.add(nombreTipo + ambito);
-                int ultimo = ambito.lastIndexOf(':');
-                ambito = (ultimo > 0) ? ambito.substring(0, ultimo) : null;
-            }
-            reg = tablaSimbolos.buscarTipoVisible(nombreTipo, candidatosFunc);
-            if (esTypedefValido(reg)) return reg;
-        }
+    if (regFunc != null && regFunc.getAmbito() != null) {
+        RegistroTS reg = tablaSimbolos.buscar(nombreTipo + ":" + regFunc.getAmbito());
+        if (esTypedefValido(reg)) return reg;
     }
+
+    RegistroTS regGlobal = tablaSimbolos.buscar(nombreTipo + ":main");
+    if (esTypedefValido(regGlobal)) return regGlobal;
+
+    RegistroTS regDirecto = tablaSimbolos.buscar(nombreTipo);
+    if (esTypedefValido(regDirecto)) return regDirecto;
 
     return null;
 }

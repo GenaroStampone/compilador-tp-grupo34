@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro50: Codigo complejo semanticamente incorrecto de asignaciones de identificadores o constantes en expresiones}}
+{{Caso de Prueba Nro50: Codigo complejo semantica y sintacticamente incorrecto de asignaciones de identificadores o constantes en expresiones}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en Símbolos No Declarados en L-Value y R-Value de Asignaciones con '=', Infracciones de Alcance, 
     Visibilidad Secuencial, Uso Incorrecto de Símbolo (Atributo Uso) como L-Value en '=', Uso Incorrecto de Símbolo (Atributo Uso) como R-Value en '=', Infracciones de Encapsulamiento y Privacidad}}
 

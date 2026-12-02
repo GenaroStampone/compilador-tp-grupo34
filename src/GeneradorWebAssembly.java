@@ -218,7 +218,7 @@ public class GeneradorWebAssembly {
     }
 
     private String generarFuncion(RegistroTS reg, NodoArbol cuerpo) {
-        String tipoRet = tipoBaseDe(reg.getTipoToken());
+        String tipoRet = tipoBaseDe(reg.getTipoToken(), reg.getAmbito());
         String claseMetodo = "metodo".equalsIgnoreCase(reg.getUso()) ? claseDeMetodo(reg) : null;
         String self = "metodo".equalsIgnoreCase(reg.getUso()) ? "$self" : null;
         Ctx ctx = new Ctx(self, claseMetodo);
@@ -239,7 +239,7 @@ public class GeneradorWebAssembly {
                 nombre = nombreUnico("p_", p.getNombre());
                 nombreLocal.put(clave, nombre);
             }
-            String tipo = tipoWatDeTipo(p.getTipo());
+            String tipo = tipoWatDeTipo(p.getTipo(), ambitoFuncion);
             firmas.append(" (param ").append(nombre).append(" ").append(tipo).append(")");
         }
 
@@ -336,7 +336,8 @@ public class GeneradorWebAssembly {
             return "  i32.const " + offset + "\n  i32.const " + bytesUtf8(texto == null ? "" : texto)
                     + "\n  call $logs\n";
         }
-        String tipo = tipoBaseDe(tipoDeNodo(expr));
+        String ambitoExpr = (expr.getRegTS() != null) ? expr.getRegTS().getAmbito() : null;
+        String tipo = tipoBaseDe(tipoDeNodo(expr), ambitoExpr);
         String codigo = compilarExpresion(expr, ctx);
         if (tipo.equals("DOUBLEF")) {
             return codigo + "  call $logf\n";
@@ -420,16 +421,19 @@ public class GeneradorWebAssembly {
     }
 
     private String compilarGuardarVariable(RegistroTS destino, NodoArbol der, NodoArbol asignacion, Ctx ctx, boolean dejarValor) {
-        String tipoDestino = tipoBaseDe(destino.getTipoToken());
-        String tipoExpr = tipoBaseDe(tipoDeNodo(der));
-        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoDestino);
-        String tmp = ctx.temp(tipoWatDeTipo(tipoDestino));
+        String ambitoDer = (der != null && der.getRegTS() != null) ? der.getRegTS().getAmbito() : null;
+        String tipoDestino = tipoBaseDe(destino.getTipoToken(), destino.getAmbito());
+        String tipoExpr = tipoBaseDe(tipoDeNodo(der), ambitoDer);
+
+        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoDestino, ambitoDer, destino.getAmbito());
+        String tmp = ctx.temp(tipoWatDeTipo(tipoDestino, destino.getAmbito()));
         StringBuilder sb = new StringBuilder();
         sb.append(valor);
         sb.append("  local.set ").append(tmp).append("\n");
-        RegistroTS enumTipo = enumDeTipo(destino.getTipoToken());
+
+        RegistroTS enumTipo = enumDeTipo(destino.getTipoToken(), destino.getAmbito());
         if (enumTipo != null && !esConstante(der)) {
-            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoDestino), enumTipo));
+            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoDestino, destino.getAmbito()), enumTipo));
         }
         String nombre = nombreVariable(destino);
         if (esGlobal(destino)) {
@@ -446,15 +450,18 @@ public class GeneradorWebAssembly {
     }
 
     private String compilarGuardarAtributoPropio(RegistroTS attr, NodoArbol der, NodoArbol asignacion, Ctx ctx, boolean dejarValor) {
-        String tipoAttr = tipoBaseDe(attr.getTipoToken());
-        String tipoExpr = tipoBaseDe(tipoDeNodo(der));
-        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoAttr);
-        String tmp = ctx.temp(tipoWatDeTipo(tipoAttr));
+        String ambitoDer = (der != null && der.getRegTS() != null) ? der.getRegTS().getAmbito() : null;
+        String tipoAttr = tipoBaseDe(attr.getTipoToken(), attr.getAmbito());
+        String tipoExpr = tipoBaseDe(tipoDeNodo(der), ambitoDer);
+        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoAttr, ambitoDer, attr.getAmbito());
+        String tmp = ctx.temp(tipoWatDeTipo(tipoAttr, attr.getAmbito()));
+
         StringBuilder sb = new StringBuilder();
         sb.append(valor).append("  local.set ").append(tmp).append("\n");
-        RegistroTS enumTipo = enumDeTipo(attr.getTipoToken());
+
+        RegistroTS enumTipo = enumDeTipo(attr.getTipoToken(), attr.getAmbito());
         if (enumTipo != null && !esConstante(der)) {
-            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoAttr), enumTipo));
+            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoAttr, attr.getAmbito()), enumTipo));
         }
         Integer slot = slotsAtributos.get(attr);
         int off = (slot != null ? slot : 0) * 8;
@@ -468,15 +475,18 @@ public class GeneradorWebAssembly {
 
     private String compilarGuardarAtributoEstatico(RegistroTS regObjeto, RegistroTS attr, NodoArbol der,
             NodoArbol asignacion, Ctx ctx, boolean dejarValor) {
-        String tipoAttr = tipoBaseDe(attr.getTipoToken());
-        String tipoExpr = tipoBaseDe(tipoDeNodo(der));
-        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoAttr);
-        String tmp = ctx.temp(tipoWatDeTipo(tipoAttr));
+        String ambitoDer = (der != null && der.getRegTS() != null) ? der.getRegTS().getAmbito() : null;
+        String tipoAttr = tipoBaseDe(attr.getTipoToken(), attr.getAmbito());
+        String tipoExpr = tipoBaseDe(tipoDeNodo(der), ambitoDer);
+        String valor = compilarExpresion(der, ctx) + convertir(tipoExpr, tipoAttr, ambitoDer, attr.getAmbito());
+        String tmp = ctx.temp(tipoWatDeTipo(tipoAttr, attr.getAmbito()));
+
         StringBuilder sb = new StringBuilder();
         sb.append(valor).append("  local.set ").append(tmp).append("\n");
-        RegistroTS enumTipo = enumDeTipo(attr.getTipoToken());
+
+        RegistroTS enumTipo = enumDeTipo(attr.getTipoToken(), attr.getAmbito());
         if (enumTipo != null && !esConstante(der)) {
-            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoAttr), enumTipo));
+            sb.append(verificarEnum(tmp, tipoWatDeTipo(tipoAttr, attr.getAmbito()), enumTipo));
         }
         Integer slot = slotsAtributos.get(attr);
         int off = (slot != null ? slot : 0) * 8;
@@ -498,9 +508,10 @@ public class GeneradorWebAssembly {
         if (attrs == null && clase != null) attrs = ts.obtenerTodosLosAtributosHeredados(clase);
         if (attrs == null) attrs = new ArrayList<>();
 
-        String tipoExpr = tipoBaseDe(tipoDeNodo(der));
+        String ambitoDer = (der != null && der.getRegTS() != null) ? der.getRegTS().getAmbito() : (regObjeto != null ? regObjeto.getAmbito() : null);
+        String tipoExpr = tipoBaseDe(tipoDeNodo(der), ambitoDer);
         String valor = compilarExpresion(der, ctx);
-        String tmpValor = ctx.temp(tipoWatDeTipo(tipoExpr));
+        String tmpValor = ctx.temp(tipoWatDeTipo(tipoExpr, ambitoDer));
         String tmpIndice = ctx.temp("i32");
         StringBuilder sb = new StringBuilder();
         sb.append(valor).append("  local.set ").append(tmpValor).append("\n");
@@ -509,7 +520,7 @@ public class GeneradorWebAssembly {
         String cuerpo = "  " + abortar(5);
         for (int i = 0; i < attrs.size(); i++) {
             RegistroTS attr = attrs.get(i);
-            String tipoAttr = tipoBaseDe(attr.getTipoToken());
+            String tipoAttr = tipoBaseDe(attr.getTipoToken(), attr.getAmbito());
             Integer slot = slotsAtributos.get(attr);
             int off = (slot != null ? slot : 0) * 8;
             String rama = "  local.get " + tmpIndice + "\n  i32.const " + i + "\n  i32.eq\n"
@@ -517,7 +528,7 @@ public class GeneradorWebAssembly {
                     + "    " + compilarBaseObjeto(regObjeto, ctx).replace("\n", "\n    ")
                     + "    i32.const " + off + "\n    i32.add\n"
                     + "    local.get " + tmpValor + "\n"
-                    + convertir(tipoExpr, tipoAttr).replace("\n", "\n    ")
+                    + convertir(tipoExpr, tipoAttr, ambitoDer, attr.getAmbito()).replace("\n", "\n    ")
                     + "    " + (tipoAttr.equals("DOUBLEF") ? "f64.store" : "i32.store") + "\n"
                     + "  else\n" + indentar(cuerpo)
                     + "  end\n";
@@ -545,7 +556,8 @@ public class GeneradorWebAssembly {
                 return code + "  f64.convert_i32_u\n";
             }
             case "UMINUS": {
-                String tipo = tipoBaseDe(tipoDeNodo(nodo));
+                String ambito = (nodo.getIzq() != null && nodo.getIzq().getRegTS() != null) ? nodo.getIzq().getRegTS().getAmbito() : null;
+                String tipo = tipoBaseDe(tipoDeNodo(nodo), ambito);
                 String code = compilarExpresion(nodo.getIzq(), ctx);
                 if (tipo.equals("DOUBLEF")) return code + "  f64.neg\n";
                 return "  i32.const 0\n" + code + "  i32.sub\n";
@@ -592,7 +604,7 @@ public class GeneradorWebAssembly {
         if ("atributo".equalsIgnoreCase(reg.getUso()) && ctx.selfName != null) {
             Integer slot = slotsAtributos.get(reg);
             int off = (slot != null ? slot : 0) * 8;
-            String tipo = tipoBaseDe(reg.getTipoToken());
+            String tipo = tipoBaseDe(reg.getTipoToken(), reg.getAmbito());
             return "  local.get $self\n  i32.const " + off + "\n  i32.add\n"
                     + (tipo.equals("DOUBLEF") ? "  f64.load\n" : "  i32.load\n");
         }
@@ -601,7 +613,8 @@ public class GeneradorWebAssembly {
     }
 
     private String compilarOperacion(NodoArbol nodo, Ctx ctx) {
-        String tipo = tipoBaseDe(tipoDeNodo(nodo));
+        String ambitoIzq = (nodo.getIzq() != null && nodo.getIzq().getRegTS() != null) ? nodo.getIzq().getRegTS().getAmbito() : null;
+        String tipo = tipoBaseDe(tipoDeNodo(nodo), (nodo.getRegTS() != null) ? nodo.getRegTS().getAmbito() : ambitoIzq);
         String izq = compilarExpresion(nodo.getIzq(), ctx);
         String der = compilarExpresion(nodo.getDer(), ctx);
         String op = nodo.getEtiqueta();
@@ -644,7 +657,8 @@ public class GeneradorWebAssembly {
     }
 
     private String compilarComparacion(NodoArbol nodo, Ctx ctx) {
-        String tipo = tipoBaseDe(tipoDeNodo(nodo.getIzq()));
+        String ambitoIzq = (nodo.getIzq() != null && nodo.getIzq().getRegTS() != null) ? nodo.getIzq().getRegTS().getAmbito() : null;
+        String tipo = tipoBaseDe(tipoDeNodo(nodo.getIzq()), ambitoIzq);
         String izq = compilarExpresion(nodo.getIzq(), ctx);
         String der = compilarExpresion(nodo.getDer(), ctx);
         String op = nodo.getEtiqueta();
@@ -679,7 +693,7 @@ public class GeneradorWebAssembly {
         Object[] info = (nodo.getInfo() instanceof Object[]) ? (Object[]) nodo.getInfo() : null;
         if (info != null && info.length > 1 && info[1] instanceof RegistroTS) {
             RegistroTS attr = (RegistroTS) info[1];
-            String tipo = tipoBaseDe(attr.getTipoToken());
+            String tipo = tipoBaseDe(attr.getTipoToken(), attr.getAmbito());
             Integer slot = slotsAtributos.get(attr);
             int off = (slot != null ? slot : 0) * 8;
             return compilarBaseObjeto(regObjeto, ctx)
@@ -691,15 +705,16 @@ public class GeneradorWebAssembly {
         List<RegistroTS> attrs = atributosDeClase.get(clase);
         if (attrs == null) attrs = ts.obtenerTodosLosAtributosHeredados(clase);
         if (attrs == null) attrs = new ArrayList<>();
-        String targetTipo = tipoBaseDe(nodo.getTipoToken());
-        String targetWat = tipoWatDeTipo(targetTipo);
+        String ambitoNodo = (nodo.getRegTS() != null) ? nodo.getRegTS().getAmbito() : regObjeto.getAmbito();
+        String targetTipo = tipoBaseDe(nodo.getTipoToken(), ambitoNodo);
+        String targetWat = tipoWatDeTipo(targetTipo, ambitoNodo);
         String tmpIndice = ctx.temp("i32");
         StringBuilder sb = new StringBuilder();
         sb.append(compilarExpresion(indiceNode, ctx)).append("  local.set ").append(tmpIndice).append("\n");
         String expresion = "  " + abortar(5);
         for (int i = attrs.size() - 1; i >= 0; i--) {
             RegistroTS attr = attrs.get(i);
-            String tipoAttr = tipoBaseDe(attr.getTipoToken());
+            String tipoAttr = tipoBaseDe(attr.getTipoToken(), attr.getAmbito());
             Integer slot = slotsAtributos.get(attr);
             int off = (slot != null ? slot : 0) * 8;
             String rama = "  local.get " + tmpIndice + "\n  i32.const " + i + "\n  i32.eq\n"
@@ -707,7 +722,7 @@ public class GeneradorWebAssembly {
                     + "    " + compilarBaseObjeto(regObjeto, ctx).replace("\n", "\n    ")
                     + "    i32.const " + off + "\n    i32.add\n"
                     + "    " + (tipoAttr.equals("DOUBLEF") ? "f64.load" : "i32.load") + "\n"
-                    + convertir(tipoAttr, targetTipo).replace("\n", "\n    ")
+                    + convertir(tipoAttr, targetTipo, attr.getAmbito(), ambitoNodo).replace("\n", "\n    ")
                     + "  else\n" + indentar(expresion)
                     + "  end\n";
             expresion = rama;
@@ -749,20 +764,23 @@ public class GeneradorWebAssembly {
         for (int k = 0; k < args.size(); k++) {
             temps.add(null);
         }
+        String ambitoFormal = regFunc.getAmbito();
         for (int pos : orden) {
             int idx = pos - 1;
             if (idx < 0 || idx >= args.size()) continue;
-            String tipoFormal = idx < formales.size() ? tipoBaseDe(formales.get(idx).getTipo()) : tipoBaseDe(tipoDeNodo(args.get(idx)));
-            String tipoReal = tipoBaseDe(tipoDeNodo(args.get(idx)));
-            String code = compilarExpresion(args.get(idx), ctx) + convertir(tipoReal, tipoFormal);
-            String tmp = ctx.temp(tipoWatDeTipo(tipoFormal));
+
+            String ambitoReal = (args.get(idx).getRegTS() != null) ? args.get(idx).getRegTS().getAmbito() : null;
+            String tipoFormal = idx < formales.size() ? tipoBaseDe(formales.get(idx).getTipo(), ambitoFormal) : tipoBaseDe(tipoDeNodo(args.get(idx)), ambitoReal);
+            String tipoReal = tipoBaseDe(tipoDeNodo(args.get(idx)), ambitoReal);
+            String code = compilarExpresion(args.get(idx), ctx) + convertir(tipoReal, tipoFormal, ambitoReal, ambitoFormal);
+            String tmp = ctx.temp(tipoWatDeTipo(tipoFormal, ambitoFormal));
             temps.set(idx, tmp);
             sb.append(code).append("  local.set ").append(tmp).append("\n");
         }
         for (int i = 0; i < temps.size(); i++) {
             if (temps.get(i) == null) {
-                String tipoFormal = i < formales.size() ? tipoBaseDe(formales.get(i).getTipo()) : "USHORTINT";
-                String tmp = ctx.temp(tipoWatDeTipo(tipoFormal));
+                String tipoFormal = i < formales.size() ? tipoBaseDe(formales.get(i).getTipo(), ambitoFormal) : "USHORTINT";
+                String tmp = ctx.temp(tipoWatDeTipo(tipoFormal, ambitoFormal));
                 temps.set(i, tmp);
                 sb.append(tipoFormal.equals("DOUBLEF") ? "  f64.const 0.0\n" : "  i32.const 0\n")
                         .append("  local.set ").append(tmp).append("\n");
@@ -827,14 +845,17 @@ public class GeneradorWebAssembly {
         return "USHORTINT";
     }
 
-    private String tipoBaseDe(String tipo) {
+    private String tipoBaseDe(String tipo, String ambito) {
         if (tipo == null) return "USHORTINT";
         if (tipo.equalsIgnoreCase("CTE_DOUBLEF")) return "DOUBLEF";
         if (tipo.equalsIgnoreCase("CTE_USHORT")) return "USHORTINT";
         if (tipo.equalsIgnoreCase("DOUBLEF")) return "DOUBLEF";
         if (tipo.equalsIgnoreCase("USHORTINT")) return "USHORTINT";
-        RegistroTS reg = ts.buscar(tipo + ":main");
+
+        RegistroTS reg = (ambito != null) ? ts.buscar(tipo + ":" + ambito) : null;
+        if (reg == null) reg = ts.buscar(tipo + ":main");
         if (reg == null) reg = ts.buscar(tipo);
+
         if (reg != null && reg.esTipoEnum()) {
             return reg.getTipoBaseEnum();
         }
@@ -844,16 +865,17 @@ public class GeneradorWebAssembly {
     private String tipoWatDe(RegistroTS reg) {
         if (reg == null) return "i32";
         if ("objeto".equalsIgnoreCase(reg.getUso())) return "i32";
-        return tipoWatDeTipo(reg.getTipoToken());
+        return tipoWatDeTipo(reg.getTipoToken(), reg.getAmbito());
     }
 
-    private String tipoWatDeTipo(String tipo) {
-        return tipoBaseDe(tipo).equals("DOUBLEF") ? "f64" : "i32";
+    private String tipoWatDeTipo(String tipo, String ambito) {
+        return tipoBaseDe(tipo, ambito).equals("DOUBLEF") ? "f64" : "i32";
     }
 
-    private RegistroTS enumDeTipo(String tipo) {
+    private RegistroTS enumDeTipo(String tipo, String ambito) {
         if (tipo == null) return null;
-        RegistroTS reg = ts.buscar(tipo + ":main");
+        RegistroTS reg = (ambito != null) ? ts.buscar(tipo + ":" + ambito) : null;
+        if (reg == null) reg = ts.buscar(tipo + ":main");
         if (reg == null) reg = ts.buscar(tipo);
         return (reg != null && reg.esTipoEnum()) ? reg : null;
     }
@@ -867,9 +889,9 @@ public class GeneradorWebAssembly {
         return "UMINUS".equals(nodo.getEtiqueta()) && esConstante(nodo.getIzq());
     }
 
-    private String convertir(String desde, String hasta) {
-        String a = tipoBaseDe(desde);
-        String b = tipoBaseDe(hasta);
+    private String convertir(String desde, String hasta, String ambitoDesde, String ambitoHasta) {
+        String a = tipoBaseDe(desde, ambitoDesde);
+        String b = tipoBaseDe(hasta, ambitoHasta);
         if (a.equals(b)) return "";
         if (b.equals("DOUBLEF") && a.equals("USHORTINT")) {
             return "  f64.convert_i32_u\n";

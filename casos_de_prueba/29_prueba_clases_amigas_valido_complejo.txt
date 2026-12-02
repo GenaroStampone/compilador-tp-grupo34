@@ -3,28 +3,9 @@
 
 programa_correcto;
 
-class sistema_bancario
-begin
-    private doublef reserva_fondo;
-    private ushortint codigo_sucursal;
-    doublef a;
-    private ushortint verificar_reserva (doublef monto_solicitado)
-    begin
-        if (reserva_fondo >= monto_solicitado)
-            ret (1$us);
-        else
-            ret (0$us);
-        end_if;
-    end;
-
-    friend auditor_externo;
-    friend procesar_transferencia;
-end;
-
 class auditor_externo
 begin
     ushortint id_auditor;
-    sistema_bancario s;
     
     doublef auditar_sucursal (doublef balance_minimo)
     begin
@@ -41,6 +22,24 @@ begin
         confirmacion := 0$us;
     end_if;
     ret (confirmacion);
+end;
+
+class sistema_bancario
+begin
+    private doublef reserva_fondo;
+    private ushortint codigo_sucursal;
+    doublef a;
+    private ushortint verificar_reserva (doublef monto_solicitado)
+    begin
+        if (reserva_fondo >= monto_solicitado)
+            ret (1$us);
+        else
+            ret (0$us);
+        end_if;
+    end;
+
+    friend auditor_externo;
+    friend procesar_transferencia;
 end;
 
 sistema_bancario banco_central;

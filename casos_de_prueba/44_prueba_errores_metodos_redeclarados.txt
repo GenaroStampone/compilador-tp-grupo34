@@ -57,7 +57,7 @@ class servicio_autenticacion
 begin
     ushortint nivel_acceso;
 
-    {{Declarar un método con el mismo nombre que la clase contenedora ('servicio_autenticacion')}}
+    {{Declarar un método con el mismo nombre que la clase contenedora ('servicio_autenticacion'), caso valido}}
     ushortint servicio_autenticacion(ushortint token)
     begin
         ret (token);

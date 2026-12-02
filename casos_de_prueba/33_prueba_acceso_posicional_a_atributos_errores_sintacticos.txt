@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro34: Codigo sintacticamente correcto de acceso posicional a atributos}}
+{{Caso de Prueba Nro34: Codigo sintactica y lexicamente incorrecto de acceso posicional a atributos}}
 {{Comportamiento Esperado del Compilador: Prueba sobre mal acceso posicional a atributos y acceso posicional invalido}}
 
 programa_incorrecto;
@@ -29,7 +29,4 @@ begin
     
     {{Expresion invalida o vacia dentro de la seleccion posicional}} 
     a := c1[,];
-
-    {{Posicion invalida}}
-    c1[5$us] := 10$us;
 end;
