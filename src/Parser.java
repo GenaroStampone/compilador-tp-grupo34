@@ -899,11 +899,7 @@ private void validarConstanteDoublef(ParserVal v) {
         errorSemantico("Constante doublef mal formada: " + reg.getLexema());
     }
 }
-<<<<<<< HEAD
-//#line 819 "Parser.java"
-=======
-//#line 833 "Parser.java"
->>>>>>> a382101 (Cambios en la gramatica para visualizacion de parametros)
+//#line 831 "Parser.java"
 //###############################################################
 // method: yylexdebug : check lexer state
 //###############################################################
@@ -1721,11 +1717,7 @@ case 91:
         yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj));
       }
 break;
-<<<<<<< HEAD
-//#line 1632 "Parser.java"
-=======
-//#line 1654 "Parser.java"
->>>>>>> a382101 (Cambios en la gramatica para visualizacion de parametros)
+//#line 1644 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####
