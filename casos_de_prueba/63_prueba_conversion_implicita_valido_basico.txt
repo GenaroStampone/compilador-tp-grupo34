@@ -19,15 +19,46 @@ ushortint v_int1, v_int2;
 doublef v_doble1, v_doble2, res_doble;
 
 begin
+
     v_int1 := 10$us;
     v_int2 := 4$us;
     v_doble1 := 2.5d+0;
+    v_doble2 := 20.0d+0;
+
+    {{Suma mixta (ushortint + doublef = 12.5)}}
     res_doble := v_int1 + v_doble1;
+    pout(res_doble);
+
+
+
+    {{Resta mixta (doublef - ushortint = 16.0)}}
     res_doble := v_doble2 - v_int2;
+    pout(res_doble);
+
+
+
+    {{Multiplicacion mixta (ushortint * doublef = 30.0)}}
     res_doble := v_int1 * 3.0d+0;
+    pout(res_doble);
+
+
+
+    {{Division mixta (doublef / ushortint = 5.0)}}
     res_doble := v_doble2 / v_int2;
+    pout(res_doble);
+
+
+
+    {{Comparacion e incremento dentro de IF (2.5 < 10 -> resultado = 6.0)}}
     if (v_doble1 < v_int1)
-        res_doble := res_doble + 1.0d+0;
+        begin
+            res_doble := res_doble + 1.0d+0;
+            pout(res_doble);
+        end;
     end_if;
+    {{No cumple la condicion y no entra al IF}}
+
+    {{Llamada a funcion pasándole ushortint y recibiendo doublef (10.0 -> rama else -> 11.0)}}
     res_doble := calcular_factor(v_int1);
+    pout(res_doble);
 end;

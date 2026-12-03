@@ -37,16 +37,34 @@ ushortint entero_base, contador_iteraciones;
 doublef res_doble, tasa_anual;
 
 begin
+
     entero_base := 10$us;
     contador_iteraciones := 1$us;
     tasa_anual := 0.5d+0;
+
+    {{Asignación posicional a atributo de clase}}
     mi_evaluador[0$us] := 500.0d+0;
+    pout(mi_evaluador[0$us]);
+
+    {{Invocación a método con conversión implícita de entero_base (10 -> 10.0)}}
     res_doble := mi_evaluador.registrar_interes(entero_base, 3$us);
+    pout(res_doble);
+
+    {{Invocación a función con conversiones implícitas}}
     res_doble := procesar_metricas(entero_base, contador_iteraciones);
+    pout(res_doble);
+
+    {{Bucle while con condición mixta e impresiones en cada iteración}}
     while (res_doble > contador_iteraciones) repeat
     begin
         res_doble := res_doble - (contador_iteraciones * 2.5d+0);
         contador_iteraciones := contador_iteraciones + 1$us;
+        pout(res_doble);
+        pout(contador_iteraciones);
     end;
+
+    {{Cálculo final usando atributo posicional y variable entera}}
     res_doble := mi_evaluador[0$us] + entero_base;
+    pout(res_doble);
+
 end;
