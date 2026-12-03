@@ -50,7 +50,7 @@ begin
     {{Asignar variable de tipo 'doublef' (v_flotante) a 'tipo_codigo'}}
     var_enum := v_flotante;
 
-    {{(10$us + 10$us + 5$us) evalúa a 25$us (no está en la enumeración)}}
+    {{(10$us + 10$us + 5$us) evalúa a 25$us (no está en la enumeración), error en ejecucion}}
     var_enum := 10$us + 10$us + 5$us;
 
     {{Expresión flotante (10.0d+0 + 10.0d+0) resulta en doublef incompatible}}
