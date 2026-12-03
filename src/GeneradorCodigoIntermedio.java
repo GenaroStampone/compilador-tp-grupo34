@@ -108,6 +108,7 @@ public class GeneradorCodigoIntermedio {
         return (reg != null && reg.esTipoEnum()) ? reg : null;
     }
 
+
     private RegistroTS obtenerRegistroConstante(NodoArbol nodo) {
         if (nodo == null) return null;
         if (nodo.getRegTS() != null) return nodo.getRegTS();

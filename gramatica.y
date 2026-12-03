@@ -28,7 +28,11 @@ import java.util.*;
 %%
 
 programa
-    : ID fin_cabecera bloque_declarativo BEGIN lista_sentencias END ';'
+    : ID fin_cabecera bloque_declarativo 
+      {
+        validarAmigosPendientes();
+      }
+      BEGIN lista_sentencias END ';'
       {
         NodoArbol nombre = gen.crearHojaAST((RegistroTS) $1.obj);
         NodoArbol decls = (NodoArbol) $3.obj;
@@ -800,6 +804,20 @@ private NodoArbol crearRetorno(NodoArbol expr, String tipoFuncion) {
     return ret;
 }
 
+private static class AmigoPendiente {
+    final RegistroTS claseDuena;
+    final String nombreAmigo;
+    final int linea;
+
+    AmigoPendiente(RegistroTS claseDuena, String nombreAmigo, int linea) {
+        this.claseDuena = claseDuena;
+        this.nombreAmigo = nombreAmigo;
+        this.linea = linea;
+    }
+}
+
+private final List<AmigoPendiente> amigosPendientes = new ArrayList<>();
+
 private String tipoCanonico(String tipo) {
     if (tipo == null) return null;
     if (tipo.equalsIgnoreCase("USHORTINT")) return "USHORTINT";
@@ -939,27 +957,53 @@ private void registrarAmigo(String nombreAmigo) {
 
     RegistroTS regAmigo = ts.buscar(nombreAmigo + ":main");
     if (regAmigo == null) {
-      regAmigo = ts.buscar(nombreAmigo);
+        regAmigo = ts.buscar(nombreAmigo);
     }
 
-    if (regAmigo == null || regAmigo.getUso() == null) { 
-      errorSemantico("La entidad '" + nombreAmigo 
-        + "' declarada como friend no existe o no ha sido declarada previamente como clase o función."); 
-      return;
+    // Si ya fue declarado antes, validamos su uso ahora mismo
+    if (regAmigo != null && regAmigo.getUso() != null) {
+        String uso = regAmigo.getUso();
+        boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                        || uso.equalsIgnoreCase("nombre_funcion")
+                        || uso.equalsIgnoreCase("metodo");
+        if (!esValido) {
+            errorSemantico("La entidad '" + nombreAmigo
+                + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            return;
+        }
+        pilaClases.peek().agregarAmigo(nombreAmigo);
+        return;
     }
 
-    String uso = regAmigo.getUso();
-    boolean esValido = uso.equalsIgnoreCase("nombre_clase")
-                    || uso.equalsIgnoreCase("nombre_funcion")
-                    || uso.equalsIgnoreCase("metodo");
-    
-    if (!esValido) {
-      errorSemantico("La entidad '" + nombreAmigo
-          + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
-      return;
-    }
-
+    // Si todavía no existe, habilitamos el permiso y diferimos la validación
     pilaClases.peek().agregarAmigo(nombreAmigo);
+    amigosPendientes.add(new AmigoPendiente(pilaClases.peek(), nombreAmigo, lexico.getNroLinea()));
+}
+
+private void validarAmigosPendientes() {
+    for (AmigoPendiente ap : amigosPendientes) {
+        RegistroTS regAmigo = ts.buscar(ap.nombreAmigo + ":main");
+        if (regAmigo == null) {
+            regAmigo = ts.buscar(ap.nombreAmigo);
+        }
+
+        if (regAmigo == null || regAmigo.getUso() == null) {
+            gen.registrarErrorSemantico(ap.linea,
+                "La entidad '" + ap.nombreAmigo
+                + "' declarada como friend no existe como clase o función.");
+        } else {
+            String uso = regAmigo.getUso();
+            boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                            || uso.equalsIgnoreCase("nombre_funcion")
+                            || uso.equalsIgnoreCase("metodo");
+            if (!esValido) {
+                gen.registrarErrorSemantico(ap.linea,
+                    "La entidad '" + ap.nombreAmigo
+                    + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            }
+        }
+    }
+    amigosPendientes.clear();
 }
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
