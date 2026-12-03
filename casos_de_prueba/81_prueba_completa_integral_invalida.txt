@@ -105,7 +105,7 @@ begin
     {{ [TP3 - TEMA 35] Conversión implícita inválida (democión doublef a ushortint) }}
     v_int1 := v_float1 ;
 
-    {{ [TP3 - TEMA 27] Acceso a atributo private sin ser clase/función friend }}
+    {{ [TP3 - TEMA 27] Acceso a atributo private en herencia }}
     v_int1 := obj_deriv[1$us] ; {{ [TP3 - TEMA 27] Atributo 'pin' posicional 1$us es private }}
 
     {{ [TP3 - ÁMBITOS] Uso de variable no declarada }}
