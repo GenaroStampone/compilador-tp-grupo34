@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 // Análisis semántico, construcción del AST y soporte para la generación de código.
 public class GeneradorCodigoIntermedio {
@@ -539,12 +541,14 @@ public class GeneradorCodigoIntermedio {
             List<Integer> posiciones = new ArrayList<>();
             desarmarOrden(orden, posiciones);
             if (posiciones.size() != reales.size()) {
-                registrarErrorSemantico(nroLinea, "La lista de orden tiene " + posiciones.size()
-                    + " elementos, pero la invocación tiene " + reales.size() + " parámetros.");
+                registrarErrorSemantico(nroLinea, "La lista de orden tiene " + posiciones.size() + " elementos, pero la invocación tiene " + reales.size() + " parámetros.");
             }
+            Set<Integer> vistos = new HashSet<>();
             for (int pos : posiciones) {
                 if (pos < 1 || pos > reales.size()) {
                     registrarErrorSemantico(nroLinea, "Índice de orden fuera de rango: " + pos + ".");
+                } else if (!vistos.add(pos)) {
+                    registrarErrorSemantico(nroLinea, "Índice de orden repetido en la invocación: " + pos + ".");
                 }
             }
         }
