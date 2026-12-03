@@ -1,6 +1,7 @@
 {{Caso de Prueba Nro71: Codigo incorrecto de division por cero para datos enteros y de punto flotante}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores de division por cero mixta, division estatica directa por literal cero, division por subexpresiones constantes que evaluan a cero,
-    division estatica sobre atributos y notacion posicional, division por cero en condiciones de estructuras de control y division por cero en asignaciones en expresion '='}}
+    division estatica sobre atributos y notacion posicional, division por cero en condiciones de estructuras de control y division por cero en asignaciones en expresion '='.
+Da error en ejecucion por que en compilacion no se detectan.}}
 
 programa_incorrecto;
 

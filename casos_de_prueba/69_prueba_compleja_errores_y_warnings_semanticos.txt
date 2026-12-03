@@ -1,4 +1,4 @@
-{{Caso de Prueba Nro69: Codigo complejo semanticamente incorrecto de errores}}
+{{Caso de Prueba Nro69: Codigo complejo semanticamente incorrecto de errores y warnings}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores semanticos en clases derivadas y errores en clausulas 'extends' y 'friend', funciones globales para retornos y parametros, errores en acceso posicional,
     errores en conversiones implicitas y asignaciones, errores en pasaje de parametros e invocaciones y errores en estructuras de control y roles de simbolos}}
 
@@ -64,13 +64,12 @@ begin
     v_entero := 5$us;
     v_doble := 12.0d+0;
 
-    {{Operador transpuesto '=:' corregido automáticamente por el léxico a ':='}}
     v_entero := 10$us;
 
     {{Asignar una constante (88$us) fuera del conjunto [10$us, 20$us, 30$us]}}
     prioridad_actual := 88$us;
 
-    {{Opción 1 busca 'presion_interna' en 'clase_motor'}}
+    {{Opción 1 busca 'presion_interna' en 'clase_chasis', caso valido}}
     v_doble := mi_auto[3$us];
 
     {{Intentar aplicar acceso posicional a un tipo básico 'ushortint'}}

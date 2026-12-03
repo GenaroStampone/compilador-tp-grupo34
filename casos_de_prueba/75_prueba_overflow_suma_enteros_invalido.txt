@@ -1,5 +1,5 @@
 {{Caso de Prueba Nro75: Codigo incorrecto sobre overflow en suma de enteros}}
-{{Comportamiento Esperado del Compilador: Prueba de errores sobre overflow en suma de enteros en casos estaticos y dinamicos}}
+{{Comportamiento Esperado del Compilador: Prueba de errores sobre overflow en suma de enteros en casos estaticos y dinamicos. Indica errores lexicos y sintacticos.}}
 
 programa_incorrecto;
 

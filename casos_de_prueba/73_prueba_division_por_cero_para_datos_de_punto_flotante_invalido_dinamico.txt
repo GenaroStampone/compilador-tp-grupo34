@@ -1,6 +1,7 @@
 {{Caso de Prueba Nro73: Codigo incorrecto de division por cero para datos de punto flotante}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores en divisor en variable flotante con valor '0.0d+0', divisor calculado mediante expresion flotante en ejecucion, division en funcion global por pasaje de parametro nula,
-    division en metodo de clase por pasaje de parametro nulo, division mediante acceso posicional, division por asignacion en expresion y division mixta con promocion implicita}}
+    division en metodo de clase por pasaje de parametro nulo, division mediante acceso posicional, division por asignacion en expresion y division mixta con promocion implicita.
+Da error en ejecucion por que en compilacion no se detectan.}}
 
 programa_incorrecto;
 

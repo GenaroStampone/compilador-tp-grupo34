@@ -1,5 +1,6 @@
 {{Caso de Prueba Nro77: Codigo incorrecto sobre overflow en suma de punto flotante}}
-{{Comportamiento Esperado del Compilador: Prueba de errores sobre overflow en casos estaticos y dinamicos en tiempo de ejecucion}}
+{{Comportamiento Esperado del Compilador: Prueba de errores sobre overflow en casos estaticos y dinamicos en tiempo de ejecucion.
+Da error en ejecucion por que en compilacion no se detectan.}}
 
 programa_incorrecto;
 

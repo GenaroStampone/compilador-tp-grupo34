@@ -1,6 +1,6 @@
 {{Caso de Prueba Nro78: Codigo incorrecto sobre asignacion invalida a tipo enumeracion}}
 {{Comportamiento Esperado del Compilador: Prueba de errores sobre constantes literales fuera del conjunto, incompatibilidad de tipos directa, plegado de constantes, retornos de funciones y metodos,
-    atributos de objetos y acceso posicional, asignaciones en expresion con '=' y pasaje de parametros reales}}
+    atributos de objetos y acceso posicional, asignaciones en expresion con '=' y pasaje de parametros reales. Indica errores semanticos.}}
 
 programa_incorrecto;
 

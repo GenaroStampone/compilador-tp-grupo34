@@ -1,6 +1,7 @@
 {{Caso de Prueba Nro72: Codigo incorrecto de division por cero para datos enteros}}
 {{Comportamiento Esperado del Compilador: Prueba sobre errores en divisor en variable entera con valor '0$us', divisor calculado mediante expresion en ejecucion, division en cuerpo de funcion global por pasaje de parametro 0$us,
-    division en metodo de clase por pasaje de parametro nulo, division por atributo de objeto inicializado en cero, division mediante acceso posicional y division por asignacion en expresion.}}
+    division en metodo de clase por pasaje de parametro nulo, division por atributo de objeto inicializado en cero, division mediante acceso posicional y division por asignacion en expresion.
+Da error en ejecucion por que en compilacion no se detectan.}}
 
 programa_incorrecto;
 
