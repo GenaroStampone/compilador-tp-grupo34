@@ -188,153 +188,154 @@ public final static short COMP_MENOR_IGUAL=284;
 public final static short UMINUS=285;
 public final static short YYERRCODE=256;
 final static short yylhs[] = {                           -1,
-    0,    1,    1,    2,    2,    4,    4,    4,    4,    4,
-    9,    9,    9,   10,   10,    5,    6,   11,   11,   12,
-   12,    8,   14,   14,   15,   15,    7,   16,   17,   18,
-   18,   19,   19,   19,   19,   19,   19,   20,   20,   20,
-   20,   21,   21,    3,    3,   22,   22,   22,   22,   22,
-   22,   23,   23,   25,   30,   30,   26,   26,   27,   24,
-   24,   29,   31,   31,   31,   31,   31,   31,   28,   28,
-   28,   28,   28,   28,   28,   28,   28,   28,   28,   28,
-   32,   32,   32,   33,   33,   34,   34,   35,   35,   13,
-   13,
+    3,    0,    1,    1,    2,    2,    5,    5,    5,    5,
+    5,   10,   10,   10,   11,   11,    6,    7,   12,   12,
+   13,   13,    9,   15,   15,   16,   16,    8,   17,   18,
+   19,   19,   20,   20,   20,   20,   20,   20,   21,   21,
+   21,   21,   22,   22,    4,    4,   23,   23,   23,   23,
+   23,   23,   24,   24,   26,   26,   31,   31,   27,   32,
+   27,   27,   28,   25,   25,   25,   30,   33,   33,   33,
+   33,   33,   33,   29,   29,   29,   29,   29,   29,   29,
+   29,   29,   29,   29,   29,   34,   34,   34,   35,   35,
+   36,   36,   37,   37,   14,   14,
 };
 final static short yylen[] = {                            2,
-    7,    1,    0,    2,    0,    1,    1,    1,    1,    2,
-    1,    1,    1,    1,    3,    3,    7,    1,    3,    1,
-    2,    6,    6,    6,    2,    4,    2,    2,    4,    2,
-    0,    3,    4,    6,    3,    3,    2,    6,    7,    5,
-    6,    1,    4,    2,    0,    1,    2,    1,    1,    1,
-    2,    4,    7,    8,    2,    0,    6,    4,    5,    4,
-    4,    3,    1,    1,    1,    1,    1,    1,    3,    3,
-    3,    3,    2,    3,    3,    5,    7,    4,    1,    1,
-    1,    1,    2,    1,    3,    3,    0,    1,    3,    1,
-    1,
+    0,    8,    1,    0,    2,    0,    1,    1,    1,    1,
+    2,    1,    1,    1,    1,    3,    3,    7,    1,    3,
+    1,    2,    6,    6,    6,    2,    4,    2,    2,    4,
+    2,    0,    3,    4,    6,    3,    3,    2,    6,    7,
+    5,    6,    1,    4,    2,    0,    1,    2,    1,    1,
+    1,    2,    4,    7,    8,    7,    2,    0,    6,    0,
+    6,    4,    5,    4,    4,    3,    3,    1,    1,    1,
+    1,    1,    1,    3,    3,    3,    3,    2,    3,    3,
+    5,    7,    4,    1,    1,    1,    1,    2,    1,    3,
+    3,    0,    1,    3,    1,    1,
 };
 final static short yydefred[] = {                         0,
-    0,    0,    2,    5,    0,    0,   13,   45,    0,    0,
-   11,   12,    4,    6,    7,    8,    9,    0,    5,    0,
-   10,    0,    0,   28,   14,    0,    0,    0,   31,   27,
-    0,    0,    0,    0,    0,    0,    0,   44,   46,    0,
-   48,   49,   50,    0,    0,   16,    0,   45,    0,   51,
-    0,    0,    0,    1,    0,    0,    0,    0,   47,    0,
-    0,   15,    0,    0,    0,    0,    0,    0,    0,   30,
-    5,    0,   90,   91,    0,    0,   80,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,   18,   20,
-    0,    0,    0,    0,   37,   29,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,   73,    0,    0,
-    0,    0,    0,   52,    0,   63,   64,   65,   66,   67,
-   68,    0,    0,   60,   61,   45,   58,   42,    0,    0,
-   21,    0,    0,   24,   25,    0,   23,   22,    0,    0,
-    0,   35,   36,    0,    0,   32,   45,    0,   81,    0,
-   82,   75,    0,    0,    0,   74,    0,    0,   71,   72,
-    0,    0,    0,    0,    0,   59,   17,   19,    0,    0,
-    0,   33,    0,    0,    0,   78,   83,    0,    0,    0,
-    0,    0,    0,    0,   57,   26,    0,    0,   40,    0,
-    0,    0,    0,   76,    0,   53,   55,    0,   43,   41,
-    0,   38,   34,   88,    0,    0,   54,   39,   86,    0,
-   77,   89,
+    0,    0,    3,    6,    0,    0,   14,    0,    0,   12,
+   13,    0,    5,    7,    8,    9,   10,    0,    6,    0,
+   11,    0,   29,   46,   15,    0,    0,    0,   32,   28,
+    0,    0,    0,   17,    0,   46,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,   45,   47,    0,   49,   50,
+   51,    0,   16,    0,    0,    0,    0,    0,    0,    0,
+   31,    6,   95,   96,    0,    0,   19,   21,   52,    0,
+    0,    0,    2,    0,    0,    0,    0,   48,    0,    0,
+    0,    0,   38,   30,    0,    0,    0,    0,    0,    0,
+    0,   22,    0,    0,    0,    0,    0,   85,    0,    0,
+    0,    0,    0,   66,    0,    0,    0,    0,   25,   26,
+    0,   24,   23,    0,    0,    0,   36,   37,    0,    0,
+   33,   46,   18,   20,    0,    0,    0,    0,   78,    0,
+    0,    0,    0,    0,   53,    0,   68,   69,   70,   71,
+   72,   73,    0,    0,   64,   65,   46,   62,   43,    0,
+    0,    0,    0,    0,   34,    0,    0,    0,    0,   86,
+    0,   87,   80,    0,    0,    0,   79,    0,    0,   76,
+   77,    0,    0,    0,    0,    0,    0,   63,   27,    0,
+    0,   41,    0,    0,   83,   88,    0,    0,    0,    0,
+    0,    0,    0,   59,   61,   42,    0,   39,   35,    0,
+    0,   81,    0,   54,   57,   56,    0,   44,   40,   93,
+    0,    0,   55,   91,    0,   82,   94,
 };
 final static short yydgoto[] = {                          2,
-    4,    5,   22,   13,   14,   15,   16,   17,   92,   27,
-   88,   89,   77,   19,   93,   20,   30,   49,   70,   71,
-  127,   38,   39,   40,   41,   42,   43,   80,   81,  183,
-  122,  152,  154,  194,  205,
+    4,    5,   12,   32,   13,   14,   15,   16,   17,   80,
+   27,   66,   67,   98,   19,   81,   20,   30,   37,   61,
+   62,  148,  149,   47,   48,   49,   50,   51,  101,  102,
+  192,  177,  143,  163,  165,  202,  211,
 };
-final static short yysindex[] = {                      -195,
-    5,    0,    0,    0, -127,   26,    0,    0, -135, -133,
-    0,    0,    0,    0,    0,    0,    0, -199,    0, -120,
-    0,  -61,  100,    0,    0,  -84,   36, -117,    0,    0,
-  116, -189,  139,  122,  152,  -35,  169,    0,    0,  164,
-    0,    0,    0,  -48,  195,    0,  -17,    0, -158,    0,
-   20,   20,   20,    0,  -28,    3,   20,   20,    0,   23,
- -174,    0,  -49,  192,  214, -186,   17,   19, -173,    0,
-    0,   -6,    0,    0,   20,   20,    0,  168,  -10,    7,
-  239,  242,  125,   28,  247,  146,  -56,  -30,    0,    0,
-  252,   42,  107,  245,    0,    0, -157,  255,   64,  278,
-   66,   76,  -93,   20,   -3,   20,   68,    0,  279,   20,
-   20,   20,   20,    0,   49,    0,    0,    0,    0,    0,
-    0,   20,   28,    0,    0,    0,    0,    0,   60,  271,
-    0,  272,   23,    0,    0, -186,    0,    0,  289,   75,
-   77,    0,    0, -186,  293,    0,    0,   14,    0,  -56,
-    0,    0,  270,  113,  294,    0,   69,   69,    0,    0,
-   20,  270,   73,   41,   28,    0,    0,    0,   79, -186,
-  297,    0,  114, -186,   44,    0,    0,   20,   57,   20,
-  177,   28,   78,  280,    0,    0,  121, -186,    0,  184,
-  281,  270,  -56,    0,  193,    0,    0,  283,    0,    0,
-  203,    0,    0,    0,  -29,   57,    0,    0,    0,  -56,
-    0,    0,
+final static short yysindex[] = {                      -192,
+   25,    0,    0,    0,  -91,   27,    0, -141, -139,    0,
+    0, -119,    0,    0,    0,    0,    0, -204,    0, -117,
+    0,   88,    0,    0,    0,  -90,   34, -150,    0,    0,
+ -108,  -62,  143,    0,  -66,    0, -174,   15,  130, -161,
+  161,  153,  178,  -35,  184,    0,    0,  181,    0,    0,
+    0, -145,    0,  -59,  212,  229, -152,   35,   42, -186,
+    0,    0,    0,    0,   19,  -30,    0,    0,    0,  -28,
+  -28,  -28,    0,   23,  -17,  -28,  -28,    0,  259,   44,
+  136,  252,    0,    0, -136,  258,  125,  281,   71,  137,
+ -116,    0,  271,   15,   -6,  -28,  -28,    0,  109,  -10,
+    7,  294,  296,    0,  277,  -47,  298,  284,    0,    0,
+ -152,    0,    0,  300,   84,  156,    0,    0, -152,  302,
+    0,    0,    0,    0,  -28,   -3,  -28,   86,    0,  291,
+  -28,  -28,  -28,  -28,    0,   66,    0,    0,    0,    0,
+    0,    0,  -28,  -47,    0,    0,    0,    0,    0,   77,
+  287,   90, -152,  308,    0,  191, -152,   28,   14,    0,
+   19,    0,    0,  180,  192,  309,    0,   45,   45,    0,
+    0,  -28,  180,   89,   41,  -47,  -47,    0,    0,  193,
+ -152,    0,  203,  293,    0,    0,  -28,   69,  -28,  129,
+  -47, -148,  295,    0,    0,    0,  216,    0,    0,  180,
+   19,    0,  223,    0,    0,    0,  297,    0,    0,    0,
+  -29,   69,    0,    0,   19,    0,    0,
 };
 final static short yyrindex[] = {                         0,
-  -79,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+ -114,    0,    0,    0,   91,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,  -41,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,   94,
+    0,    0,    0,    0,    0,    0,    0,  167,    0,    0,
+    0,    0,    0,    0,  -41,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,  167,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,   48,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,   94,    0,
+    0,    0,    0,  235,    0,    0,    0,  -21,  -14,    0,
+    0,    0,  312, -134,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,  -34,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,  269,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,  216,    0,    0,    0,  -21,  -14,    0,    0,
-    0,  302,   81,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,  -34,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,  223,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,  -34,    0,    0,    0,    0,
-    0,    0,
+    0,  -34,    0,    0,    0,    0,    0,
 };
 final static short yygindex[] = {                         0,
-    0,   34,  -32,    0,    0,    0,    0,    0,   38,    9,
-    0,  212,  -24,    0, -100,    0,    0,    0,    0,    0,
-  -72,  -37,    0,    0,    0,    0,    0,   21,  290,    0,
-    0,    0,  166,  142,    0,
+    0,   17,    0,   11,    0,    0,    0,    0,    0,   53,
+   16,    0,  263,  -22,    0,  -68,    0,    0,    0,    0,
+    0,  -82,   12,    0,    0,    0,    0,    0,    3,  282,
+    0,    0,    0,    0,  170,  148,    0,
 };
-final static int YYTABLESIZE=348;
+final static int YYTABLESIZE=360;
 static short yytable[];
 static { yytable();}
 static void yytable(){
-yytable = new short[]{                         79,
-   79,   79,   79,   79,   57,   79,   87,   87,   87,   87,
-   87,   76,   87,  133,  210,   63,   75,   79,   79,   69,
-   79,   69,   69,   69,   87,   87,   70,   87,   70,   70,
-   70,  112,  110,  106,  111,   90,  113,   69,   69,  107,
-   69,  150,   18,  173,   70,   70,  128,   70,  112,  110,
-  163,  111,   28,  113,  105,  112,  110,   25,  111,   76,
-  113,    1,  131,    3,   75,   18,  121,   87,  120,  187,
-    7,   78,   79,  190,   26,   83,   99,  102,   86,   47,
-  151,   91,    7,  100,   21,  128,   69,  201,   51,   11,
-   12,   52,  185,  164,   46,  108,  109,   64,    7,  139,
-  101,   11,   12,   97,  103,  141,   65,   47,   90,  197,
-  112,   66,   67,   68,  175,  113,  140,   11,   12,   47,
-   47,   23,  143,   24,  148,  177,  153,  128,    6,    7,
-  157,  158,  159,  160,  146,  172,    8,   14,    6,    7,
-   18,    9,  162,   29,  128,   10,   48,  137,   11,   12,
-  136,    9,   14,  179,  189,   10,  178,  136,   11,   12,
-   44,  200,    6,    7,  136,  125,  112,  110,  204,  111,
-  147,  113,   45,  169,   50,    9,    3,    3,   53,   10,
-   54,  181,   11,   12,    3,  212,  130,  112,  110,    3,
-  111,   55,  113,    3,   31,   32,    3,    3,  192,   33,
-  153,   73,   74,   34,   35,   36,   31,   32,   58,  112,
-  110,   33,  111,   37,  113,   94,   35,   36,  112,  110,
-   56,  111,   59,  113,  202,   37,  114,  136,   72,   73,
-   74,   82,   60,  206,   61,  196,  178,   79,   79,   62,
-   79,   79,   79,  208,   87,   87,  136,   87,   87,   87,
-   95,  132,  209,  149,   73,   74,   84,   69,   69,   84,
-   69,   69,   69,   85,   70,   70,   85,   70,   70,   70,
-   84,  115,   96,   98,  104,   25,   72,   73,   74,  123,
-   73,   74,  124,   31,   32,  116,  117,  129,   33,  118,
-  119,  126,  134,   35,   36,  176,   31,   32,  135,   31,
-   32,   33,   37,  138,   33,  184,   35,   36,  191,   35,
-   36,  112,  110,  142,  111,   37,  113,  144,   37,  156,
-  112,  110,  145,  111,  155,  113,  161,  165,  170,  166,
-  167,  171,  174,  180,  182,  186,  188,  193,  199,  203,
-  198,  207,   62,   56,  168,  195,   85,  211,
+yytable = new short[]{                         84,
+   84,   84,   84,   84,   76,   84,   92,   92,   92,   92,
+   92,   97,   92,   94,  215,   68,   96,   84,   84,   74,
+   84,   74,   74,   74,   92,   92,   75,   92,   75,   75,
+   75,  133,  131,  127,  132,   28,  134,   74,   74,  128,
+   74,  161,   92,   46,   75,   75,   54,   75,  133,  131,
+  156,  132,   25,  134,  126,  133,  131,   18,  132,   65,
+  134,  174,   97,  104,    1,   46,  142,   96,  141,   26,
+   88,   68,   99,  100,   87,   90,  105,   35,   91,  108,
+   18,   55,    7,    3,  180,   21,  133,   89,  183,   60,
+   56,  134,   34,  194,  195,   57,   58,   59,  129,  130,
+  116,   10,   11,  162,    7,    6,    7,  206,  205,   85,
+   79,    7,  197,   36,  207,   22,   70,   23,    8,   71,
+  114,   58,    9,   10,   11,   10,   11,  159,   58,  164,
+   10,   11,  158,  168,  169,  170,  171,  115,  186,    6,
+    7,    4,    4,   18,   24,  173,   29,  122,   31,    4,
+  133,  131,    8,  132,    4,  134,    9,  175,    4,   10,
+   11,    4,    4,  152,    6,    7,   33,  135,   35,   46,
+  133,  131,   38,  132,  190,  134,  112,    8,  210,  111,
+   35,    9,   52,  118,   10,   11,   46,  204,   69,  200,
+   53,  164,  217,   39,   40,  121,   39,   40,   41,   35,
+   72,   41,   42,   43,   44,   82,   43,   44,   39,   40,
+   15,   73,   45,   41,  155,   45,  147,   74,   43,   44,
+   75,  133,  131,   77,  132,   15,  134,   45,   95,   63,
+   64,  182,  188,  196,  111,  187,  111,   84,   84,   78,
+   84,   84,   84,  198,   92,   92,  111,   92,   92,   92,
+  106,   93,  214,  160,   63,   64,  209,   74,   74,  111,
+   74,   74,   74,  212,   75,   75,  187,   75,   75,   75,
+   83,  136,   63,   64,  125,   89,   63,   64,   89,   95,
+   63,   64,  103,   39,   40,  137,  138,   84,   41,  139,
+  140,   86,  184,   43,   44,  185,   39,   40,   25,  109,
+  110,   41,   45,   60,   60,  193,   43,   44,   60,   90,
+  113,   60,   90,   60,   60,   45,  117,  146,  133,  131,
+  119,  132,   60,  134,  151,  133,  131,  120,  132,  123,
+  134,  167,  133,  131,  144,  132,  145,  134,  150,  153,
+  154,  157,  166,  172,  176,  178,  179,  181,  189,  201,
+  191,  199,   67,  208,    1,  213,  124,  107,  203,  216,
 };
 }
 static short yycheck[];
@@ -342,40 +343,41 @@ static { yycheck(); }
 static void yycheck() {
 yycheck = new short[] {                         41,
    42,   43,   44,   45,   40,   47,   41,   42,   43,   44,
-   45,   40,   47,   44,   44,   48,   45,   59,   60,   41,
+   45,   40,   47,   44,   44,   38,   45,   59,   60,   41,
    62,   43,   44,   45,   59,   60,   41,   62,   43,   44,
-   45,   42,   43,   40,   45,   60,   47,   59,   60,   46,
-   62,   45,    5,  144,   59,   60,   84,   62,   42,   43,
-  123,   45,   19,   47,   61,   42,   43,  257,   45,   40,
-   47,  257,   87,   59,   45,   28,   60,   45,   62,  170,
-  257,   51,   52,  174,  274,   55,   68,   69,   58,   44,
-  105,  256,  257,  257,   59,  123,   49,  188,  278,  276,
-  277,  281,  165,  126,   59,   75,   76,  256,  257,  257,
-  274,  276,  277,   66,   71,   97,  265,   44,  133,  182,
-   42,  270,  271,  272,  147,   47,  274,  276,  277,   44,
-   44,  257,   59,  257,  104,  150,  106,  165,  256,  257,
-  110,  111,  112,  113,   59,   59,  264,   44,  256,  257,
-  103,  269,  122,  264,  182,  273,  264,   41,  276,  277,
-   44,  269,   59,   41,   41,  273,   44,   44,  276,  277,
-   61,   41,  256,  257,   44,   41,   42,   43,  193,   45,
-  264,   47,  257,  136,   59,  269,  256,  257,   40,  273,
-   59,  161,  276,  277,  264,  210,   41,   42,   43,  269,
-   45,   40,   47,  273,  256,  257,  276,  277,  178,  261,
-  180,  258,  259,  265,  266,  267,  256,  257,   40,   42,
-   43,  261,   45,  275,   47,  265,  266,  267,   42,   43,
-  256,   45,   59,   47,   41,  275,   59,   44,  257,  258,
-  259,  260,  281,   41,   40,   59,   44,  279,  280,  257,
+   45,   42,   43,   40,   45,   19,   47,   59,   60,   46,
+   62,   45,   65,   32,   59,   60,   36,   62,   42,   43,
+  119,   45,  257,   47,   61,   42,   43,    5,   45,   45,
+   47,  144,   40,   41,  257,   54,   60,   45,   62,  274,
+  257,   94,   70,   71,   59,   60,   74,   44,   62,   77,
+   28,  256,  257,   59,  153,   59,   42,  274,  157,   37,
+  265,   47,   59,  176,  177,  270,  271,  272,   96,   97,
+   85,  276,  277,  126,  257,  256,  257,  256,  191,   57,
+  256,  257,  181,  264,  263,  257,  278,  257,  269,  281,
+  257,  256,  273,  276,  277,  276,  277,  125,  263,  127,
+  276,  277,  122,  131,  132,  133,  134,  274,  161,  256,
+  257,  256,  257,   91,  264,  143,  264,  264,   61,  264,
+   42,   43,  269,   45,  269,   47,  273,  147,  273,  276,
+  277,  276,  277,  111,  256,  257,  257,   59,   44,  158,
+   42,   43,  281,   45,  172,   47,   41,  269,  201,   44,
+   44,  273,   40,   59,  276,  277,  175,   59,   59,  187,
+  257,  189,  215,  256,  257,   59,  256,  257,  261,   44,
+   40,  261,  265,  266,  267,  265,  266,  267,  256,  257,
+   44,   59,  275,  261,   59,  275,  264,   40,  266,  267,
+  256,   42,   43,   40,   45,   59,   47,  275,  257,  258,
+  259,   41,   41,   41,   44,   44,   44,  279,  280,   59,
   282,  283,  284,   41,  279,  280,   44,  282,  283,  284,
-   59,  282,  282,  257,  258,  259,   41,  279,  280,   44,
+  268,  282,  282,  257,  258,  259,   41,  279,  280,   44,
   282,  283,  284,   41,  279,  280,   44,  282,  283,  284,
-  268,  282,   59,  257,  281,  257,  257,  258,  259,   41,
-  258,  259,   41,  256,  257,  279,  280,   41,  261,  283,
-  284,  264,   41,  266,  267,  282,  256,  257,  257,  256,
-  257,  261,  275,   59,  261,  265,  266,  267,  265,  266,
-  267,   42,   43,   59,   45,  275,   47,   40,  275,   41,
-   42,   43,  257,   45,  257,   47,  278,  268,   40,   59,
-   59,  257,   40,   40,  262,  257,   40,  281,   59,   59,
-  263,   59,   41,  263,  133,  180,   57,  206,
+   59,  282,  258,  259,  281,   41,  258,  259,   44,  257,
+  258,  259,  260,  256,  257,  279,  280,   59,  261,  283,
+  284,  257,  265,  266,  267,  282,  256,  257,  257,   41,
+  257,  261,  275,  256,  257,  265,  266,  267,  261,   41,
+   59,  264,   44,  266,  267,  275,   59,   41,   42,   43,
+   40,   45,  275,   47,   41,   42,   43,  257,   45,   59,
+   47,   41,   42,   43,   41,   45,   41,   47,   41,   40,
+  257,   40,  257,  278,  268,   59,  257,   40,   40,  281,
+  262,   59,   41,   59,  264,   59,   94,   76,  189,  212,
 };
 }
 final static short YYFINAL=2;
@@ -405,7 +407,8 @@ null,null,null,null,null,null,"ID","CTE_USHORT","CTE_DOUBLEF","CADENA","IF",
 };
 final static String yyrule[] = {
 "$accept : programa",
-"programa : ID fin_cabecera bloque_declarativo BEGIN lista_sentencias END ';'",
+"$$1 :",
+"programa : ID fin_cabecera bloque_declarativo $$1 BEGIN lista_sentencias END ';'",
 "fin_cabecera : ';'",
 "fin_cabecera :",
 "bloque_declarativo : bloque_declarativo declaracion",
@@ -459,13 +462,17 @@ final static String yyrule[] = {
 "asignacion : ID ASIGNACION expresion ';'",
 "asignacion : ID CORCHETE_IZQ expresion CORCHETE_DER ASIGNACION expresion ';'",
 "sentencia_if : IF '(' condicion ')' bloque_compuesto rama_else END_IF ';'",
+"sentencia_if : IF '(' condicion ')' bloque_compuesto rama_else error",
 "rama_else : ELSE bloque_compuesto",
 "rama_else :",
 "sentencia_while : WHILE '(' condicion ')' REPEAT bloque_compuesto",
+"$$2 :",
+"sentencia_while : WHILE '(' condicion ')' $$2 bloque_compuesto",
 "sentencia_while : WHILE error REPEAT bloque_compuesto",
 "sentencia_retorno : RET '(' expresion ')' ';'",
 "salida_pout : POUT '(' CADENA ')'",
 "salida_pout : POUT '(' expresion ')'",
+"salida_pout : POUT '(' ')'",
 "condicion : expresion comparador expresion",
 "comparador : COMP_IGUAL",
 "comparador : COMP_DIST",
@@ -498,7 +505,7 @@ final static String yyrule[] = {
 "constante : CTE_DOUBLEF",
 };
 
-//#line 656 "gramatica.y"
+//#line 687 "gramatica.y"
 
 /* ============================================================================
    CÓDIGO JAVA DE SOPORTE DEL PARSER
@@ -619,6 +626,20 @@ private NodoArbol crearRetorno(NodoArbol expr, String tipoFuncion) {
     return ret;
 }
 
+private static class AmigoPendiente {
+    final RegistroTS claseDuena;
+    final String nombreAmigo;
+    final int linea;
+
+    AmigoPendiente(RegistroTS claseDuena, String nombreAmigo, int linea) {
+        this.claseDuena = claseDuena;
+        this.nombreAmigo = nombreAmigo;
+        this.linea = linea;
+    }
+}
+
+private final List<AmigoPendiente> amigosPendientes = new ArrayList<>();
+
 private String tipoCanonico(String tipo) {
     if (tipo == null) return null;
     if (tipo.equalsIgnoreCase("USHORTINT")) return "USHORTINT";
@@ -692,20 +713,14 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         errorSemantico("La función o método '" + nombre + "' ya fue declarado en el ámbito actual.");
     }
 
-    RegistroTS regTipoRet = resolverTipoDeclaracion(tipoRetorno);
-    String tipoRetResuelto = tipoCanonico(tipoRetorno);
-    if (regTipoRet != null) {
-      tipoRetResuelto = regTipoRet.getNombreSimple(); 
-    }
-
-    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetResuelto, uso, null);
+    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetorno, uso, null);
     regFunc.setNroLinea(regID.getNroLinea());
     regFunc.setVisibilidad(visibilidad);
     for (ParametroFormal p : parametros) {
         regFunc.agregarParametroFormal(p);
     }
 
-    pilaTiposRetorno.push(tipoRetResuelto);
+    pilaTiposRetorno.push(tipoRetorno);
     controlAmbitos.abrirAmbito(nombre);
 
     for (ParametroFormal p : parametros) {
@@ -713,18 +728,12 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         if (ts.buscar(claveParam) != null) {
             errorSemantico("Parámetro redeclarado '" + p.getNombre() + "'.");
         } else {
-            RegistroTS regTipoParam = resolverTipoDeclaracion(p.getTipo());
-            String tipoParamResuelto = tipoCanonico(p.getTipo());
-            if (regTipoParam != null) {
-              tipoParamResuelto = regTipoParam.getNombreSimple(); 
-            }
-            
-            RegistroTS regParam = ts.registrarVariable(claveParam, tipoParamResuelto, "parametro");
+            RegistroTS regParam = ts.registrarVariable(claveParam, tipoCanonico(p.getTipo()), "parametro");
             regParam.setNroLinea(regID.getNroLinea());
         }
     }
 
-    return new InfoFuncion(regFunc, tipoRetResuelto, nombre, ambitoPadre);
+    return new InfoFuncion(regFunc, tipoRetorno, nombre, ambitoPadre);
 }
 
 private NodoArbol cerrarFuncion(InfoFuncion info, NodoArbol decls, NodoArbol cuerpo) {
@@ -770,27 +779,53 @@ private void registrarAmigo(String nombreAmigo) {
 
     RegistroTS regAmigo = ts.buscar(nombreAmigo + ":main");
     if (regAmigo == null) {
-      regAmigo = ts.buscar(nombreAmigo);
+        regAmigo = ts.buscar(nombreAmigo);
     }
 
-    if (regAmigo == null || regAmigo.getUso() == null) { 
-      errorSemantico("La entidad '" + nombreAmigo 
-        + "' declarada como friend no existe o no ha sido declarada previamente como clase o función."); 
-      return;
+    // Si ya fue declarado antes, validamos su uso ahora mismo
+    if (regAmigo != null && regAmigo.getUso() != null) {
+        String uso = regAmigo.getUso();
+        boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                        || uso.equalsIgnoreCase("nombre_funcion")
+                        || uso.equalsIgnoreCase("metodo");
+        if (!esValido) {
+            errorSemantico("La entidad '" + nombreAmigo
+                + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            return;
+        }
+        pilaClases.peek().agregarAmigo(nombreAmigo);
+        return;
     }
 
-    String uso = regAmigo.getUso();
-    boolean esValido = uso.equalsIgnoreCase("nombre_clase")
-                    || uso.equalsIgnoreCase("nombre_funcion")
-                    || uso.equalsIgnoreCase("metodo");
-    
-    if (!esValido) {
-      errorSemantico("La entidad '" + nombreAmigo
-          + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
-      return;
-    }
-
+    // Si todavía no existe, habilitamos el permiso y diferimos la validación
     pilaClases.peek().agregarAmigo(nombreAmigo);
+    amigosPendientes.add(new AmigoPendiente(pilaClases.peek(), nombreAmigo, lexico.getNroLinea()));
+}
+
+private void validarAmigosPendientes() {
+    for (AmigoPendiente ap : amigosPendientes) {
+        RegistroTS regAmigo = ts.buscar(ap.nombreAmigo + ":main");
+        if (regAmigo == null) {
+            regAmigo = ts.buscar(ap.nombreAmigo);
+        }
+
+        if (regAmigo == null || regAmigo.getUso() == null) {
+            gen.registrarErrorSemantico(ap.linea,
+                "La entidad '" + ap.nombreAmigo
+                + "' declarada como friend no existe como clase o función.");
+        } else {
+            String uso = regAmigo.getUso();
+            boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                            || uso.equalsIgnoreCase("nombre_funcion")
+                            || uso.equalsIgnoreCase("metodo");
+            if (!esValido) {
+                gen.registrarErrorSemantico(ap.linea,
+                    "La entidad '" + ap.nombreAmigo
+                    + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            }
+        }
+    }
+    amigosPendientes.clear();
 }
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
@@ -899,7 +934,7 @@ private void validarConstanteDoublef(ParserVal v) {
         errorSemantico("Constante doublef mal formada: " + reg.getLexema());
     }
 }
-//#line 831 "Parser.java"
+//#line 866 "Parser.java"
 //###############################################################
 // method: yylexdebug : check lexer state
 //###############################################################
@@ -1056,9 +1091,15 @@ boolean doaction;
 case 1:
 //#line 32 "gramatica.y"
 {
-        NodoArbol nombre = gen.crearHojaAST((RegistroTS) val_peek(6).obj);
-        NodoArbol decls = (NodoArbol) val_peek(4).obj;
-        NodoArbol cuerpo = (NodoArbol) val_peek(2).obj;
+        validarAmigosPendientes();
+      }
+break;
+case 2:
+//#line 36 "gramatica.y"
+{
+        NodoArbol nombre = gen.crearHojaAST((RegistroTS) val_peek(7).obj);
+        NodoArbol decls = (NodoArbol) val_peek(5).obj;
+        NodoArbol cuerpo = (NodoArbol) val_peek(3).obj;
         NodoArbol raiz = gen.crearNodoAST("PROGRAMA", nombre, decls);
         if (raiz != null){
           raiz.setTer(cuerpo);
@@ -1067,44 +1108,44 @@ case 1:
         yyval = new ParserVal(raiz);
       }
 break;
-case 4:
-//#line 52 "gramatica.y"
+case 5:
+//#line 56 "gramatica.y"
 { yyval = new ParserVal(secuencia((NodoArbol) val_peek(1).obj, (NodoArbol) val_peek(0).obj)); }
 break;
-case 5:
-//#line 54 "gramatica.y"
+case 6:
+//#line 58 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
-case 10:
-//#line 63 "gramatica.y"
+case 11:
+//#line 67 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Declaración inválida; se resincroniza en ';'.");
         yyval = new ParserVal((Object) null);
       }
 break;
-case 11:
-//#line 71 "gramatica.y"
+case 12:
+//#line 75 "gramatica.y"
 { yyval = new ParserVal((Object) "USHORTINT"); }
 break;
-case 12:
-//#line 72 "gramatica.y"
+case 13:
+//#line 76 "gramatica.y"
 { yyval = new ParserVal((Object) "DOUBLEF"); }
 break;
-case 13:
-//#line 73 "gramatica.y"
+case 14:
+//#line 77 "gramatica.y"
 { yyval = new ParserVal((Object) ((RegistroTS) val_peek(0).obj).getLexema()); }
 break;
-case 14:
-//#line 78 "gramatica.y"
+case 15:
+//#line 82 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = new ArrayList<>();
         lista.add((RegistroTS) val_peek(0).obj);
         yyval = new ParserVal(lista);
       }
 break;
-case 15:
-//#line 84 "gramatica.y"
+case 16:
+//#line 88 "gramatica.y"
 {
         @SuppressWarnings("unchecked")
         ArrayList<RegistroTS> lista = (ArrayList<RegistroTS>) val_peek(2).obj;
@@ -1112,8 +1153,8 @@ case 15:
         yyval = val_peek(2);
       }
 break;
-case 16:
-//#line 94 "gramatica.y"
+case 17:
+//#line 98 "gramatica.y"
 {
         ArrayList<RegistroTS> regs = declararListaVariables((String) val_peek(2).obj,
                 (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "public");
@@ -1123,8 +1164,8 @@ case 16:
         yyval = new ParserVal(nodo);
       }
 break;
-case 17:
-//#line 107 "gramatica.y"
+case 18:
+//#line 111 "gramatica.y"
 {
         RegistroTS regID = (RegistroTS) val_peek(5).obj;
         String nombreTipo = regID.getLexema();
@@ -1156,39 +1197,39 @@ case 17:
         }
       }
 break;
-case 18:
-//#line 141 "gramatica.y"
+case 19:
+//#line 145 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = new ArrayList<>();
         lista.add((RegistroTS) val_peek(0).obj);
         yyval = new ParserVal(lista);
       }
 break;
-case 19:
-//#line 147 "gramatica.y"
+case 20:
+//#line 151 "gramatica.y"
 {
         ArrayList<RegistroTS> lista = (ArrayList<RegistroTS>) val_peek(2).obj;
         lista.add((RegistroTS) val_peek(0).obj);
         yyval = val_peek(2);
       }
 break;
-case 20:
-//#line 156 "gramatica.y"
+case 21:
+//#line 160 "gramatica.y"
 {
         NodoArbol n = (NodoArbol) val_peek(0).obj;
         yyval = new ParserVal(n.getRegTS());
       }
 break;
-case 21:
-//#line 161 "gramatica.y"
+case 22:
+//#line 165 "gramatica.y"
 {
         aplicarSignoNegativo(val_peek(0));
         NodoArbol n = (NodoArbol) val_peek(0).obj;
         yyval = new ParserVal(n.getRegTS());
       }
 break;
-case 22:
-//#line 171 "gramatica.y"
+case 23:
+//#line 175 "gramatica.y"
 {
         InfoFuncion info = (InfoFuncion) val_peek(5).obj;
         NodoArbol decls = (NodoArbol) val_peek(4).obj;
@@ -1196,39 +1237,39 @@ case 22:
         yyval = new ParserVal(cerrarFuncion(info, decls, cuerpo));
       }
 break;
-case 23:
-//#line 181 "gramatica.y"
+case 24:
+//#line 185 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "nombre_funcion", "public"));
       }
 break;
-case 24:
-//#line 186 "gramatica.y"
+case 25:
+//#line 190 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Parámetros formales inválidos en la función; se resincroniza al cerrar paréntesis.");
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj, new ArrayList<>(), "nombre_funcion", "public"));
       }
 break;
-case 25:
-//#line 195 "gramatica.y"
+case 26:
+//#line 199 "gramatica.y"
 {
         ArrayList<ParametroFormal> lista = new ArrayList<>();
         lista.add(new ParametroFormal(((RegistroTS) val_peek(0).obj).getLexema(), (String) val_peek(1).obj));
         yyval = new ParserVal(lista);
       }
 break;
-case 26:
-//#line 201 "gramatica.y"
+case 27:
+//#line 205 "gramatica.y"
 {
         ArrayList<ParametroFormal> lista = (ArrayList<ParametroFormal>) val_peek(3).obj;
         lista.add(new ParametroFormal(((RegistroTS) val_peek(0).obj).getLexema(), (String) val_peek(1).obj));
         yyval = val_peek(3);
       }
 break;
-case 27:
-//#line 212 "gramatica.y"
+case 28:
+//#line 216 "gramatica.y"
 {
         RegistroTS regClase = (RegistroTS) val_peek(1).obj;
         controlAmbitos.cerrarAmbito();
@@ -1242,8 +1283,8 @@ case 27:
         yyval = new ParserVal(nodo);
       }
 break;
-case 28:
-//#line 228 "gramatica.y"
+case 29:
+//#line 232 "gramatica.y"
 {
         String nombre = ((RegistroTS) val_peek(0).obj).getLexema();
         String clave = nombre + ":" + controlAmbitos.getAmbitoActual();
@@ -1260,110 +1301,110 @@ case 28:
         yyval = new ParserVal(regClase);
       }
 break;
-case 32:
-//#line 256 "gramatica.y"
+case 33:
+//#line 260 "gramatica.y"
 {
         declararListaVariables((String) val_peek(2).obj, (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "public");
         registrarEstructura("Atributo de clase");
       }
 break;
-case 33:
-//#line 261 "gramatica.y"
+case 34:
+//#line 265 "gramatica.y"
 {
         declararListaVariables((String) val_peek(2).obj, (List<RegistroTS>) val_peek(1).obj, lexico.getNroLinea(), "private");
         registrarEstructura("Atributo privado de clase");
       }
 break;
-case 34:
-//#line 266 "gramatica.y"
+case 35:
+//#line 270 "gramatica.y"
 {
         InfoFuncion info = (InfoFuncion) val_peek(5).obj;
         cerrarFuncion(info, (NodoArbol) val_peek(4).obj, (NodoArbol) val_peek(2).obj);
         registrarEstructura("Método de clase");
       }
 break;
-case 35:
-//#line 272 "gramatica.y"
+case 36:
+//#line 276 "gramatica.y"
 {
         registrarAmigo(((RegistroTS) val_peek(1).obj).getLexema());
         registrarEstructura("Declaración friend");
       }
 break;
-case 36:
-//#line 277 "gramatica.y"
+case 37:
+//#line 281 "gramatica.y"
 {
         procesarHerencia((List<RegistroTS>) val_peek(1).obj);
         registrarEstructura("Herencia");
       }
 break;
-case 37:
-//#line 282 "gramatica.y"
+case 38:
+//#line 286 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Miembro de clase inválido; se resincroniza en ';'.");
       }
 break;
-case 38:
-//#line 290 "gramatica.y"
+case 39:
+//#line 294 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "public"));
-      }
-break;
-case 39:
-//#line 295 "gramatica.y"
-{
-        yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
-                (List<ParametroFormal>) val_peek(1).obj, "metodo", "private"));
       }
 break;
 case 40:
-//#line 300 "gramatica.y"
+//#line 299 "gramatica.y"
+{
+        yyval = new ParserVal(abrirFuncion((String) val_peek(5).obj, (RegistroTS) val_peek(3).obj,
+                (List<ParametroFormal>) val_peek(1).obj, "metodo", "private"));
+      }
+break;
+case 41:
+//#line 304 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(4).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "public"));
       }
 break;
-case 41:
-//#line 305 "gramatica.y"
+case 42:
+//#line 309 "gramatica.y"
 {
         yyval = new ParserVal(abrirFuncion((String) val_peek(4).obj, (RegistroTS) val_peek(3).obj,
                 (List<ParametroFormal>) val_peek(1).obj, "metodo", "private"));
       }
 break;
-case 42:
-//#line 315 "gramatica.y"
+case 43:
+//#line 319 "gramatica.y"
 { yyval = val_peek(0); }
 break;
-case 43:
-//#line 317 "gramatica.y"
+case 44:
+//#line 321 "gramatica.y"
 {
         yyval = val_peek(2);
         registrarEstructura("Bloque compuesto");
       }
 break;
-case 44:
-//#line 325 "gramatica.y"
+case 45:
+//#line 329 "gramatica.y"
 { yyval = new ParserVal(secuencia((NodoArbol) val_peek(1).obj, (NodoArbol) val_peek(0).obj)); }
 break;
-case 45:
-//#line 327 "gramatica.y"
+case 46:
+//#line 331 "gramatica.y"
 { yyval = new ParserVal((Object) null); }
 break;
-case 47:
-//#line 333 "gramatica.y"
+case 48:
+//#line 337 "gramatica.y"
 { yyval = val_peek(1); }
 break;
-case 51:
-//#line 338 "gramatica.y"
+case 52:
+//#line 342 "gramatica.y"
 {
         yyerrflag = 0;
         yyerror("Sentencia inválida; se resincroniza en ';'.");
         yyval = new ParserVal((Object) null);
       }
 break;
-case 52:
-//#line 347 "gramatica.y"
+case 53:
+//#line 351 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(3).obj).getLexema());
         if (reg == null) {
@@ -1379,8 +1420,8 @@ case 52:
         }
       }
 break;
-case 53:
-//#line 362 "gramatica.y"
+case 54:
+//#line 366 "gramatica.y"
 {
         String nombreObjeto = ((RegistroTS) val_peek(6).obj).getLexema();
         RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
@@ -1405,8 +1446,8 @@ case 53:
         }
       }
 break;
-case 54:
-//#line 389 "gramatica.y"
+case 55:
+//#line 393 "gramatica.y"
 {
         NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(5).obj, null);
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(3).obj, (NodoArbol) val_peek(2).obj);
@@ -1415,16 +1456,27 @@ case 54:
         yyval = new ParserVal(nodo);
       }
 break;
-case 55:
-//#line 400 "gramatica.y"
-{ yyval = val_peek(0); }
-break;
 case 56:
-//#line 402 "gramatica.y"
-{ yyval = new ParserVal((Object) null); }
+//#line 401 "gramatica.y"
+{
+            yyerrflag = 0;
+            yyerror("Falta 'end_if;' al finalizar la sentencia IF-ELSE.");
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(4).obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
+            NodoArbol nodo = gen.crearNodoAST("IF", cond, cuerpo);
+            yyval = new ParserVal(nodo);
+        }
 break;
 case 57:
-//#line 406 "gramatica.y"
+//#line 413 "gramatica.y"
+{ yyval = val_peek(0); }
+break;
+case 58:
+//#line 415 "gramatica.y"
+{ yyval = new ParserVal((Object) null); }
+break;
+case 59:
+//#line 419 "gramatica.y"
 { 
         NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(3).obj, null); 
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(0).obj, null); 
@@ -1433,8 +1485,23 @@ case 57:
         yyval = new ParserVal(nodo); 
     }
 break;
-case 58:
-//#line 413 "gramatica.y"
+case 60:
+//#line 427 "gramatica.y"
+{
+            yyerror("Falta la palabra reservada 'repeat' en la sentencia WHILE.");
+        }
+break;
+case 61:
+//#line 431 "gramatica.y"
+{
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) val_peek(3).obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(0).obj, null);
+            NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo);
+            yyval = new ParserVal(nodo);
+        }
+break;
+case 62:
+//#line 438 "gramatica.y"
 { 
         yyerrflag = 0; /* Reinicia la bandera interna de error en BYACC/J (equivalente a yyerrok en Java) */
         yyerror("[RECUPERACIÓN] Error sintáctico en la condición del WHILE; resincronizado en REPEAT."); 
@@ -1442,10 +1509,10 @@ case 58:
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) val_peek(0).obj, null); 
         NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo); 
         yyval = new ParserVal(nodo); 
-    }
+      }
 break;
-case 59:
-//#line 424 "gramatica.y"
+case 63:
+//#line 450 "gramatica.y"
 {
         if (pilaTiposRetorno.isEmpty()) {
           errorSemantico("Sentencia 'ret' fuera de una función.");
@@ -1459,8 +1526,8 @@ case 59:
         }
       }
 break;
-case 60:
-//#line 440 "gramatica.y"
+case 64:
+//#line 466 "gramatica.y"
 {
         NodoArbol hoja = gen.crearHojaAST((RegistroTS) val_peek(1).obj);
         NodoArbol nodo = gen.crearNodoAST("POUT", hoja, null);
@@ -1468,64 +1535,71 @@ case 60:
         yyval = new ParserVal(nodo);
       }
 break;
-case 61:
-//#line 447 "gramatica.y"
+case 65:
+//#line 473 "gramatica.y"
 {
         NodoArbol nodo = gen.crearNodoAST("POUT", (NodoArbol) val_peek(1).obj, null);
         registrarEstructura("Sentencia POUT (expresión)");
         yyval = new ParserVal(nodo);
       }
 break;
-case 62:
-//#line 458 "gramatica.y"
+case 66:
+//#line 479 "gramatica.y"
+{
+          yyerror("Falta argumento en sentencia POUT.");
+          yyval = new ParserVal((Object) null);
+      }
+break;
+case 67:
+//#line 489 "gramatica.y"
 {
         NodoArbol nodo = gen.verificarYConvertirTipos((String) val_peek(1).obj,
                 (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea());
         yyval = new ParserVal(nodo);
       }
 break;
-case 63:
-//#line 466 "gramatica.y"
+case 68:
+//#line 497 "gramatica.y"
 { yyval = new ParserVal((Object) "=="); }
 break;
-case 64:
-//#line 467 "gramatica.y"
+case 69:
+//#line 498 "gramatica.y"
 { yyval = new ParserVal((Object) "!="); }
 break;
-case 65:
-//#line 468 "gramatica.y"
+case 70:
+//#line 499 "gramatica.y"
 { yyval = new ParserVal((Object) ">="); }
 break;
-case 66:
-//#line 469 "gramatica.y"
+case 71:
+//#line 500 "gramatica.y"
 { yyval = new ParserVal((Object) "<="); }
 break;
-case 67:
-//#line 470 "gramatica.y"
+case 72:
+//#line 501 "gramatica.y"
 { yyval = new ParserVal((Object) ">"); }
 break;
-case 68:
-//#line 471 "gramatica.y"
+case 73:
+//#line 502 "gramatica.y"
 { yyval = new ParserVal((Object) "<"); }
 break;
-case 69:
-//#line 476 "gramatica.y"
+case 74:
+//#line 507 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("+", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
-case 70:
-//#line 478 "gramatica.y"
+case 75:
+//#line 509 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("-", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
-case 71:
-//#line 480 "gramatica.y"
+case 76:
+//#line 511 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("*", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
-case 72:
-//#line 482 "gramatica.y"
+case 77:
+//#line 513 "gramatica.y"
 { yyval = new ParserVal(gen.verificarYConvertirTipos("/", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj, lexico.getNroLinea())); }
 break;
-case 73:
-//#line 484 "gramatica.y"
+case 78:
+//#line 515 "gramatica.y"
 {
         NodoArbol expr = (NodoArbol) val_peek(0).obj;
         if (expr != null && expr.getRegTS() != null) {
@@ -1538,12 +1612,12 @@ case 73:
         }
       }
 break;
-case 74:
-//#line 496 "gramatica.y"
+case 79:
+//#line 527 "gramatica.y"
 { yyval = val_peek(1); }
 break;
-case 75:
-//#line 498 "gramatica.y"
+case 80:
+//#line 529 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(2).obj).getLexema());
         if (reg == null) {
@@ -1559,8 +1633,8 @@ case 75:
         }
       }
 break;
-case 76:
-//#line 513 "gramatica.y"
+case 81:
+//#line 544 "gramatica.y"
 {
         RegistroTS regFunc = buscarFuncionVisible(((RegistroTS) val_peek(4).obj).getLexema());
         if (regFunc == null) {
@@ -1573,8 +1647,8 @@ case 76:
         }
       }
 break;
-case 77:
-//#line 525 "gramatica.y"
+case 82:
+//#line 556 "gramatica.y"
 {
         if (val_peek(6).obj == null || val_peek(4).obj == null) {
           yyval = new ParserVal((Object) null);
@@ -1609,8 +1683,8 @@ case 77:
         }
       }
 break;
-case 78:
-//#line 559 "gramatica.y"
+case 83:
+//#line 590 "gramatica.y"
 {
         String nombreObjeto = ((RegistroTS) val_peek(3).obj).getLexema();
         RegistroTS regObjeto = buscarVariableVisibilidad(nombreObjeto);
@@ -1630,8 +1704,8 @@ case 78:
         }
       }
 break;
-case 79:
-//#line 578 "gramatica.y"
+case 84:
+//#line 609 "gramatica.y"
 {
         String lexemaVar = ((RegistroTS) val_peek(0).obj).getLexema();
         RegistroTS reg = buscarVariableVisibilidad(lexemaVar);
@@ -1649,12 +1723,12 @@ case 79:
         }
       }
 break;
-case 80:
-//#line 595 "gramatica.y"
+case 85:
+//#line 626 "gramatica.y"
 { yyval = val_peek(0); }
 break;
-case 81:
-//#line 600 "gramatica.y"
+case 86:
+//#line 631 "gramatica.y"
 {
         RegistroTS reg = buscarVariableVisibilidad(((RegistroTS) val_peek(0).obj).getLexema());
         if (reg == null) {
@@ -1665,59 +1739,59 @@ case 81:
         }
       }
 break;
-case 82:
-//#line 610 "gramatica.y"
+case 87:
+//#line 641 "gramatica.y"
 { yyval = val_peek(0); }
 break;
-case 83:
-//#line 612 "gramatica.y"
+case 88:
+//#line 643 "gramatica.y"
 {
         aplicarSignoNegativo(val_peek(0));
         yyval = val_peek(0);
       }
 break;
-case 84:
-//#line 620 "gramatica.y"
-{ yyval = val_peek(0); }
-break;
-case 85:
-//#line 622 "gramatica.y"
-{
-        NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
-        yyval = new ParserVal(nodo);
-      }
-break;
-case 86:
-//#line 630 "gramatica.y"
-{ yyval = val_peek(1); }
-break;
-case 87:
-//#line 632 "gramatica.y"
-{ yyval = new ParserVal((Object) null); }
-break;
-case 88:
-//#line 637 "gramatica.y"
-{ yyval = val_peek(0); }
-break;
 case 89:
-//#line 639 "gramatica.y"
-{
-        NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
-        yyval = new ParserVal(nodo);
-      }
+//#line 651 "gramatica.y"
+{ yyval = val_peek(0); }
 break;
 case 90:
-//#line 647 "gramatica.y"
-{ yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj)); }
+//#line 653 "gramatica.y"
+{
+        NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
+        yyval = new ParserVal(nodo);
+      }
 break;
 case 91:
-//#line 649 "gramatica.y"
+//#line 661 "gramatica.y"
+{ yyval = val_peek(1); }
+break;
+case 92:
+//#line 663 "gramatica.y"
+{ yyval = new ParserVal((Object) null); }
+break;
+case 93:
+//#line 668 "gramatica.y"
+{ yyval = val_peek(0); }
+break;
+case 94:
+//#line 670 "gramatica.y"
+{
+        NodoArbol nodo = gen.crearNodoAST(",", (NodoArbol) val_peek(2).obj, (NodoArbol) val_peek(0).obj);
+        yyval = new ParserVal(nodo);
+      }
+break;
+case 95:
+//#line 678 "gramatica.y"
+{ yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj)); }
+break;
+case 96:
+//#line 680 "gramatica.y"
 {
         validarConstanteDoublef(val_peek(0));
         yyval = new ParserVal(gen.crearHojaAST((RegistroTS) val_peek(0).obj));
       }
 break;
-//#line 1644 "Parser.java"
+//#line 1718 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

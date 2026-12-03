@@ -70,9 +70,10 @@ begin
             else 
                 pout({Procesando iteracion}); 
                 {{Falta delimitador 'end_if' para cerrar la cláusula de selección}} 
-        end; 
+        end;
     
-    v_int := 1$us;
+    v_int1 := 1$us;
+
     {{Falta de argumento en sentencia POUT}} 
     pout();
 end;

@@ -28,7 +28,11 @@ import java.util.*;
 %%
 
 programa
-    : ID fin_cabecera bloque_declarativo BEGIN lista_sentencias END ';'
+    : ID fin_cabecera bloque_declarativo 
+      {
+        validarAmigosPendientes();
+      }
+      BEGIN lista_sentencias END ';'
       {
         NodoArbol nombre = gen.crearHojaAST((RegistroTS) $1.obj);
         NodoArbol decls = (NodoArbol) $3.obj;
@@ -393,6 +397,15 @@ sentencia_if
         registrarEstructura("Sentencia IF");
         $$ = new ParserVal(nodo);
       }
+    | IF '(' condicion ')' bloque_compuesto rama_else error
+        {
+            yyerrflag = 0;
+            yyerror("Falta 'end_if;' al finalizar la sentencia IF-ELSE.");
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) $3.obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $5.obj, (NodoArbol) $7.obj);
+            NodoArbol nodo = gen.crearNodoAST("IF", cond, cuerpo);
+            $$ = new ParserVal(nodo);
+        }
     ;
 
 rama_else
@@ -410,14 +423,27 @@ sentencia_while
         registrarEstructura("Sentencia WHILE-REPEAT"); 
         $$ = new ParserVal(nodo); 
     }
-    | WHILE error REPEAT bloque_compuesto { 
+    | WHILE '(' condicion ')'
+        {
+            yyerror("Falta la palabra reservada 'repeat' en la sentencia WHILE.");
+        }
+      bloque_compuesto
+        {
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) $3.obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $6.obj, null);
+            NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo);
+            $$ = new ParserVal(nodo);
+        }
+    | WHILE error REPEAT bloque_compuesto 
+      { 
         yyerrflag = 0; /* Reinicia la bandera interna de error en BYACC/J (equivalente a yyerrok en Java) */
         yyerror("[RECUPERACIÓN] Error sintáctico en la condición del WHILE; resincronizado en REPEAT."); 
         NodoArbol cond = gen.crearNodoAST("cond", null, null); 
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $4.obj, null); 
         NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo); 
         $$ = new ParserVal(nodo); 
-    }
+      }
+    ;
 
 sentencia_retorno
     : RET '(' expresion ')' ';'
@@ -448,6 +474,11 @@ salida_pout
         NodoArbol nodo = gen.crearNodoAST("POUT", (NodoArbol) $3.obj, null);
         registrarEstructura("Sentencia POUT (expresión)");
         $$ = new ParserVal(nodo);
+      }
+    | POUT '(' ')'
+      {
+          yyerror("Falta argumento en sentencia POUT.");
+          $$ = new ParserVal((Object) null);
       }
     ;
 
@@ -773,6 +804,20 @@ private NodoArbol crearRetorno(NodoArbol expr, String tipoFuncion) {
     return ret;
 }
 
+private static class AmigoPendiente {
+    final RegistroTS claseDuena;
+    final String nombreAmigo;
+    final int linea;
+
+    AmigoPendiente(RegistroTS claseDuena, String nombreAmigo, int linea) {
+        this.claseDuena = claseDuena;
+        this.nombreAmigo = nombreAmigo;
+        this.linea = linea;
+    }
+}
+
+private final List<AmigoPendiente> amigosPendientes = new ArrayList<>();
+
 private String tipoCanonico(String tipo) {
     if (tipo == null) return null;
     if (tipo.equalsIgnoreCase("USHORTINT")) return "USHORTINT";
@@ -846,20 +891,14 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         errorSemantico("La función o método '" + nombre + "' ya fue declarado en el ámbito actual.");
     }
 
-    RegistroTS regTipoRet = resolverTipoDeclaracion(tipoRetorno);
-    String tipoRetResuelto = tipoCanonico(tipoRetorno);
-    if (regTipoRet != null) {
-      tipoRetResuelto = regTipoRet.getNombreSimple(); 
-    }
-
-    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetResuelto, uso, null);
+    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetorno, uso, null);
     regFunc.setNroLinea(regID.getNroLinea());
     regFunc.setVisibilidad(visibilidad);
     for (ParametroFormal p : parametros) {
         regFunc.agregarParametroFormal(p);
     }
 
-    pilaTiposRetorno.push(tipoRetResuelto);
+    pilaTiposRetorno.push(tipoRetorno);
     controlAmbitos.abrirAmbito(nombre);
 
     for (ParametroFormal p : parametros) {
@@ -867,18 +906,12 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         if (ts.buscar(claveParam) != null) {
             errorSemantico("Parámetro redeclarado '" + p.getNombre() + "'.");
         } else {
-            RegistroTS regTipoParam = resolverTipoDeclaracion(p.getTipo());
-            String tipoParamResuelto = tipoCanonico(p.getTipo());
-            if (regTipoParam != null) {
-              tipoParamResuelto = regTipoParam.getNombreSimple(); 
-            }
-            
-            RegistroTS regParam = ts.registrarVariable(claveParam, tipoParamResuelto, "parametro");
+            RegistroTS regParam = ts.registrarVariable(claveParam, tipoCanonico(p.getTipo()), "parametro");
             regParam.setNroLinea(regID.getNroLinea());
         }
     }
 
-    return new InfoFuncion(regFunc, tipoRetResuelto, nombre, ambitoPadre);
+    return new InfoFuncion(regFunc, tipoRetorno, nombre, ambitoPadre);
 }
 
 private NodoArbol cerrarFuncion(InfoFuncion info, NodoArbol decls, NodoArbol cuerpo) {
@@ -924,27 +957,53 @@ private void registrarAmigo(String nombreAmigo) {
 
     RegistroTS regAmigo = ts.buscar(nombreAmigo + ":main");
     if (regAmigo == null) {
-      regAmigo = ts.buscar(nombreAmigo);
+        regAmigo = ts.buscar(nombreAmigo);
     }
 
-    if (regAmigo == null || regAmigo.getUso() == null) { 
-      errorSemantico("La entidad '" + nombreAmigo 
-        + "' declarada como friend no existe o no ha sido declarada previamente como clase o función."); 
-      return;
+    // Si ya fue declarado antes, validamos su uso ahora mismo
+    if (regAmigo != null && regAmigo.getUso() != null) {
+        String uso = regAmigo.getUso();
+        boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                        || uso.equalsIgnoreCase("nombre_funcion")
+                        || uso.equalsIgnoreCase("metodo");
+        if (!esValido) {
+            errorSemantico("La entidad '" + nombreAmigo
+                + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            return;
+        }
+        pilaClases.peek().agregarAmigo(nombreAmigo);
+        return;
     }
 
-    String uso = regAmigo.getUso();
-    boolean esValido = uso.equalsIgnoreCase("nombre_clase")
-                    || uso.equalsIgnoreCase("nombre_funcion")
-                    || uso.equalsIgnoreCase("metodo");
-    
-    if (!esValido) {
-      errorSemantico("La entidad '" + nombreAmigo
-          + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
-      return;
-    }
-
+    // Si todavía no existe, habilitamos el permiso y diferimos la validación
     pilaClases.peek().agregarAmigo(nombreAmigo);
+    amigosPendientes.add(new AmigoPendiente(pilaClases.peek(), nombreAmigo, lexico.getNroLinea()));
+}
+
+private void validarAmigosPendientes() {
+    for (AmigoPendiente ap : amigosPendientes) {
+        RegistroTS regAmigo = ts.buscar(ap.nombreAmigo + ":main");
+        if (regAmigo == null) {
+            regAmigo = ts.buscar(ap.nombreAmigo);
+        }
+
+        if (regAmigo == null || regAmigo.getUso() == null) {
+            gen.registrarErrorSemantico(ap.linea,
+                "La entidad '" + ap.nombreAmigo
+                + "' declarada como friend no existe como clase o función.");
+        } else {
+            String uso = regAmigo.getUso();
+            boolean esValido = uso.equalsIgnoreCase("nombre_clase")
+                            || uso.equalsIgnoreCase("nombre_funcion")
+                            || uso.equalsIgnoreCase("metodo");
+            if (!esValido) {
+                gen.registrarErrorSemantico(ap.linea,
+                    "La entidad '" + ap.nombreAmigo
+                    + "' declarada como friend no es una clase ni una función (uso: " + uso + ").");
+            }
+        }
+    }
+    amigosPendientes.clear();
 }
 
 private boolean verificarPermisoPosicional(RegistroTS regObjeto, NodoArbol indice) {
