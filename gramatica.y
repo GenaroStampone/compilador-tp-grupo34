@@ -393,6 +393,15 @@ sentencia_if
         registrarEstructura("Sentencia IF");
         $$ = new ParserVal(nodo);
       }
+    | IF '(' condicion ')' bloque_compuesto rama_else error
+        {
+            yyerrflag = 0;
+            yyerror("Falta 'end_if;' al finalizar la sentencia IF-ELSE.");
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) $3.obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $5.obj, (NodoArbol) $7.obj);
+            NodoArbol nodo = gen.crearNodoAST("IF", cond, cuerpo);
+            $$ = new ParserVal(nodo);
+        }
     ;
 
 rama_else
@@ -410,14 +419,27 @@ sentencia_while
         registrarEstructura("Sentencia WHILE-REPEAT"); 
         $$ = new ParserVal(nodo); 
     }
-    | WHILE error REPEAT bloque_compuesto { 
+    | WHILE '(' condicion ')'
+        {
+            yyerror("Falta la palabra reservada 'repeat' en la sentencia WHILE.");
+        }
+      bloque_compuesto
+        {
+            NodoArbol cond = gen.crearNodoAST("cond", (NodoArbol) $3.obj, null);
+            NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $6.obj, null);
+            NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo);
+            $$ = new ParserVal(nodo);
+        }
+    | WHILE error REPEAT bloque_compuesto 
+      { 
         yyerrflag = 0; /* Reinicia la bandera interna de error en BYACC/J (equivalente a yyerrok en Java) */
         yyerror("[RECUPERACIÓN] Error sintáctico en la condición del WHILE; resincronizado en REPEAT."); 
         NodoArbol cond = gen.crearNodoAST("cond", null, null); 
         NodoArbol cuerpo = gen.crearNodoAST("cuerpo", (NodoArbol) $4.obj, null); 
         NodoArbol nodo = gen.crearNodoAST("WHILE", cond, cuerpo); 
         $$ = new ParserVal(nodo); 
-    }
+      }
+    ;
 
 sentencia_retorno
     : RET '(' expresion ')' ';'
@@ -448,6 +470,11 @@ salida_pout
         NodoArbol nodo = gen.crearNodoAST("POUT", (NodoArbol) $3.obj, null);
         registrarEstructura("Sentencia POUT (expresión)");
         $$ = new ParserVal(nodo);
+      }
+    | POUT '(' ')'
+      {
+          yyerror("Falta argumento en sentencia POUT.");
+          $$ = new ParserVal((Object) null);
       }
     ;
 
@@ -846,20 +873,14 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         errorSemantico("La función o método '" + nombre + "' ya fue declarado en el ámbito actual.");
     }
 
-    RegistroTS regTipoRet = resolverTipoDeclaracion(tipoRetorno);
-    String tipoRetResuelto = tipoCanonico(tipoRetorno);
-    if (regTipoRet != null) {
-      tipoRetResuelto = regTipoRet.getNombreSimple(); 
-    }
-
-    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetResuelto, uso, null);
+    RegistroTS regFunc = ts.registrarFuncion(clave, tipoRetorno, uso, null);
     regFunc.setNroLinea(regID.getNroLinea());
     regFunc.setVisibilidad(visibilidad);
     for (ParametroFormal p : parametros) {
         regFunc.agregarParametroFormal(p);
     }
 
-    pilaTiposRetorno.push(tipoRetResuelto);
+    pilaTiposRetorno.push(tipoRetorno);
     controlAmbitos.abrirAmbito(nombre);
 
     for (ParametroFormal p : parametros) {
@@ -867,18 +888,12 @@ private InfoFuncion abrirFuncion(String tipoRetorno, RegistroTS regID,
         if (ts.buscar(claveParam) != null) {
             errorSemantico("Parámetro redeclarado '" + p.getNombre() + "'.");
         } else {
-            RegistroTS regTipoParam = resolverTipoDeclaracion(p.getTipo());
-            String tipoParamResuelto = tipoCanonico(p.getTipo());
-            if (regTipoParam != null) {
-              tipoParamResuelto = regTipoParam.getNombreSimple(); 
-            }
-            
-            RegistroTS regParam = ts.registrarVariable(claveParam, tipoParamResuelto, "parametro");
+            RegistroTS regParam = ts.registrarVariable(claveParam, tipoCanonico(p.getTipo()), "parametro");
             regParam.setNroLinea(regID.getNroLinea());
         }
     }
 
-    return new InfoFuncion(regFunc, tipoRetResuelto, nombre, ambitoPadre);
+    return new InfoFuncion(regFunc, tipoRetorno, nombre, ambitoPadre);
 }
 
 private NodoArbol cerrarFuncion(InfoFuncion info, NodoArbol decls, NodoArbol cuerpo) {
