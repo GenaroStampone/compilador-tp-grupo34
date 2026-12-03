@@ -36,7 +36,7 @@ programa
       {
         NodoArbol nombre = gen.crearHojaAST((RegistroTS) $1.obj);
         NodoArbol decls = (NodoArbol) $3.obj;
-        NodoArbol cuerpo = (NodoArbol) $5.obj;
+        NodoArbol cuerpo = (NodoArbol) $6.obj;
         NodoArbol raiz = gen.crearNodoAST("PROGRAMA", nombre, decls);
         if (raiz != null){
           raiz.setTer(cuerpo);

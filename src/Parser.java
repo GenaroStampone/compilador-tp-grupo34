@@ -1099,7 +1099,7 @@ case 2:
 {
         NodoArbol nombre = gen.crearHojaAST((RegistroTS) val_peek(7).obj);
         NodoArbol decls = (NodoArbol) val_peek(5).obj;
-        NodoArbol cuerpo = (NodoArbol) val_peek(3).obj;
+        NodoArbol cuerpo = (NodoArbol) val_peek(2).obj;
         NodoArbol raiz = gen.crearNodoAST("PROGRAMA", nombre, decls);
         if (raiz != null){
           raiz.setTer(cuerpo);
