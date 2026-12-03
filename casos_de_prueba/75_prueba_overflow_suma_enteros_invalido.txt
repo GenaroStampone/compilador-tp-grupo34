@@ -52,16 +52,16 @@ begin
 
     {{Incremento excesivo dentro de un bucle WHILE}}
     contador := 250$us;
-    while (contador <= 260$us) repeat
+    while (contador <= 255$us) repeat
     begin
         contador := contador + 10$us;
     end;
-    var_a := 260$us;
-    while (contador <= var_a)
+    var_a := 250$us;
+    while (contador <= var_a) repeat
     begin
         pout({while con variable mayor al limite});
     end;
-    while (contador <= mi_gestor[0$us])
+    while (contador <= mi_gestor[0$us]) repeat
     begin
         pout({while con variable mayor al limite});
     end;

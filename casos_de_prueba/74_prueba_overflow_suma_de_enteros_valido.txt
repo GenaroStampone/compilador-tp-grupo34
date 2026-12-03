@@ -43,8 +43,8 @@ begin
         contador := contador + 1$us;
     end;
     res_suma := contador;
-    res_suma := mi_gestor[0$us] + 0$us;
-    res_suma := mi_gestor[1$us] + 105$us;
+    res_suma := mi_gestor[0$us] + 100$us;
+    res_suma := mi_gestor[1$us] + 0$us;
     res_suma := (val3 = 120$us + 135$us);
     res_suma := mi_gestor.sumar_al_limite(254$us, 1$us);
 end;
